@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build & temporary outputs
+dist/
+.ssr/
+coverage/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Generated public data artifacts (rebuilt via `npm run generate:data`)
+src/data/publicSiteData.generated.ts
+src/data/publicSiteData.generated.json
+
+# Keep authoritative source of truth tracked in Git
+!src/data/siteConfig.json
+
+# Logs & OS artifacts
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,667 @@
+{
+  "schemaVersion": "1.0.0",
+  "studio": {
+    "brandName": "Studio Leidy Sáenz",
+    "slogan": "Belleza que resalta tu esencia",
+    "domain": "https://studioleidysaenz.com",
+    "currency": "COP",
+    "address": "Calle 3 #15-69, Zipaquirá, Cundinamarca, Colombia",
+    "hours": [
+      {
+        "days": "Lunes a Viernes",
+        "hours": "10:00 am – 7:00 pm"
+      },
+      {
+        "days": "Sábados",
+        "hours": "9:00 am – 3:00 pm"
+      }
+    ],
+    "whatsappE164": "+573132953200",
+    "instagramHandle": "@studio.leidysaenz",
+    "instagramUrl": "https://www.instagram.com/studio.leidysaenz/",
+    "priceValidityLabel": "Tarifas de referencia del Studio · Sujetas a valoración"
+  },
+  "routes": [
+    {
+      "key": "home",
+      "path": "/",
+      "label": "Inicio"
+    },
+    {
+      "key": "brows",
+      "path": "/micropigmentacion-de-cejas-zipaquira",
+      "label": "Micropigmentación"
+    },
+    {
+      "key": "lashes",
+      "path": "/extensiones-de-pestanas-zipaquira",
+      "label": "Pestañas"
+    },
+    {
+      "key": "facial_wax",
+      "path": "/depilacion-facial-zipaquira",
+      "label": "Depilación Facial"
+    },
+    {
+      "key": "for_men",
+      "path": "/for-men",
+      "label": "For Men"
+    },
+    {
+      "key": "boutique",
+      "path": "/boutique",
+      "label": "Boutique"
+    }
+  ],
+  "mediaRegistry": [
+    {
+      "id": "brand-logo-firma",
+      "src": "/assets/brand/Logo-Firma.png",
+      "alt": "Firma Studio Leidy Sáenz",
+      "assetOrigin": "brand_official",
+      "representsRealStudio": false
+    },
+    {
+      "id": "brand-logo",
+      "src": "/assets/brand/Logo.png",
+      "alt": "Logotipo Studio Leidy Sáenz",
+      "assetOrigin": "brand_official",
+      "representsRealStudio": false
+    },
+    {
+      "id": "studio-fachada-1",
+      "src": "/assets/studio/FotoFachada1.jpeg",
+      "alt": "Fachada Studio Leidy Sáenz en Zipaquirá — vista principal",
+      "assetOrigin": "studio_real",
+      "representsRealStudio": true
+    },
+    {
+      "id": "studio-fachada-2",
+      "src": "/assets/studio/FotoFachada2.jpeg",
+      "alt": "Fachada Studio Leidy Sáenz en Zipaquirá — vista lateral",
+      "assetOrigin": "studio_real",
+      "representsRealStudio": true
+    },
+    {
+      "id": "studio-leidy-retrato",
+      "src": "/assets/studio/LeidyRetrato.jpg",
+      "alt": "Leidy Sáenz en Studio Leidy Sáenz, Zipaquirá",
+      "assetOrigin": "studio_real",
+      "representsRealStudio": true
+    },
+    {
+      "id": "ed-cejas",
+      "src": "/assets/editorial/cejas-editorial.webp",
+      "alt": "Referencia editorial de diseño y micropigmentación de cejas",
+      "assetOrigin": "editorial_licensed",
+      "representsRealStudio": false
+    },
+    {
+      "id": "ed-pestanas",
+      "src": "/assets/editorial/pestanas-editorial.webp",
+      "alt": "Referencia editorial de extensiones de pestañas de acabado sutil",
+      "assetOrigin": "editorial_licensed",
+      "representsRealStudio": false
+    },
+    {
+      "id": "ed-depilacion",
+      "src": "/assets/editorial/depilacion-editorial.webp",
+      "alt": "Referencia editorial de cuidado facial y perfilado delicado de cejas",
+      "assetOrigin": "editorial_licensed",
+      "representsRealStudio": false
+    },
+    {
+      "id": "ed-formen-hero",
+      "src": "/assets/editorial/formen-hero.webp",
+      "alt": "Referencia editorial masculina de micropigmentación capilar y definición facial",
+      "assetOrigin": "editorial_licensed",
+      "representsRealStudio": false
+    },
+    {
+      "id": "ed-formen-detalle",
+      "src": "/assets/editorial/formen-capilar-barba.webp",
+      "alt": "Referencia editorial masculina de densidad visual en barba y cejas",
+      "assetOrigin": "editorial_licensed",
+      "representsRealStudio": false
+    },
+    {
+      "id": "ed-btq-lash-shampoo",
+      "src": "/assets/editorial/btq-lash-shampoo.webp",
+      "alt": "Referencia editorial de kit de espuma limpiadora y brocha para pestañas",
+      "assetOrigin": "editorial_licensed",
+      "representsRealStudio": false
+    },
+    {
+      "id": "ed-btq-antifaz-3d",
+      "src": "/assets/editorial/btq-antifaz-3d.webp",
+      "alt": "Referencia editorial de antifaz de descanso con contorno ocular 3D",
+      "assetOrigin": "editorial_licensed",
+      "representsRealStudio": false
+    },
+    {
+      "id": "ed-btq-funda-seda",
+      "src": "/assets/editorial/btq-funda-seda.webp",
+      "alt": "Referencia editorial de funda de almohada suave en satín o seda",
+      "assetOrigin": "editorial_licensed",
+      "representsRealStudio": false
+    },
+    {
+      "id": "ed-btq-balsamo-pmu",
+      "src": "/assets/editorial/btq-balsamo-pmu.webp",
+      "alt": "Referencia editorial de bálsamo tópico para cuidado diario post-micropigmentación",
+      "assetOrigin": "editorial_licensed",
+      "representsRealStudio": false
+    },
+    {
+      "id": "ed-btq-serum-cejas",
+      "src": "/assets/editorial/btq-serum-cejas.webp",
+      "alt": "Referencia editorial de sérum cosmético de aplicación diaria para cejas y pestañas",
+      "assetOrigin": "editorial_licensed",
+      "representsRealStudio": false
+    }
+  ],
+  "services": [
+    {
+      "id": "fw-cejas-medidas",
+      "slug": "depilacion-de-cejas-con-medidas",
+      "name": "Depilación de cejas con medidas",
+      "categoryKey": "facial_wax",
+      "routePath": "/depilacion-facial-zipaquira",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 15000,
+      "displayGroup": "official_priced",
+      "isMaintenance": false,
+      "shortDescription": "Diseño y depilación de cejas con toma de medidas faciales.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, quiero agendar Depilación de cejas con medidas."
+    },
+    {
+      "id": "fw-frente",
+      "slug": "depilacion-de-frente",
+      "name": "Depilación de frente",
+      "categoryKey": "facial_wax",
+      "routePath": "/depilacion-facial-zipaquira",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 8000,
+      "displayGroup": "official_priced",
+      "isMaintenance": false,
+      "shortDescription": "Depilación facial delicada en la zona de la frente.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, quiero agendar Depilación de frente."
+    },
+    {
+      "id": "fw-bozo",
+      "slug": "depilacion-de-bozo",
+      "name": "Depilación de bozo",
+      "categoryKey": "facial_wax",
+      "routePath": "/depilacion-facial-zipaquira",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 5000,
+      "displayGroup": "official_priced",
+      "isMaintenance": false,
+      "shortDescription": "Depilación facial localizada en la zona superior del labio.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, quiero agendar Depilación de bozo."
+    },
+    {
+      "id": "fw-patillas",
+      "slug": "depilacion-de-patillas",
+      "name": "Depilación de patillas",
+      "categoryKey": "facial_wax",
+      "routePath": "/depilacion-facial-zipaquira",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 8000,
+      "displayGroup": "official_priced",
+      "isMaintenance": false,
+      "shortDescription": "Definición y depilación suave en el contorno lateral del rostro.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, quiero agendar Depilación de patillas."
+    },
+    {
+      "id": "fw-diseno-henna",
+      "slug": "diseno-con-henna",
+      "name": "Diseño con henna",
+      "categoryKey": "facial_wax",
+      "routePath": "/depilacion-facial-zipaquira",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 30000,
+      "displayGroup": "official_priced",
+      "isMaintenance": false,
+      "shortDescription": "Diseño de cejas con medidas acompañado de sombreado temporal en henna.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, quiero agendar Diseño con henna."
+    },
+    {
+      "id": "lash-clasica",
+      "slug": "extensiones-pestanas-clasica",
+      "name": "Clásica",
+      "categoryKey": "lashes",
+      "routePath": "/extensiones-de-pestanas-zipaquira",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 100000,
+      "displayGroup": "official_priced",
+      "isMaintenance": false,
+      "shortDescription": "Nuevo set de extensiones pelo a pelo con acabado natural.",
+      "touchupVariant": {
+        "label": "Retoque",
+        "priceCop": 50000
+      },
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, quiero agendar Extensiones de Pestañas Clásica."
+    },
+    {
+      "id": "lash-efecto-2d",
+      "slug": "extensiones-pestanas-efecto-2d",
+      "name": "Efecto 2D",
+      "categoryKey": "lashes",
+      "routePath": "/extensiones-de-pestanas-zipaquira",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 120000,
+      "displayGroup": "official_priced",
+      "isMaintenance": false,
+      "shortDescription": "Nuevo set de extensiones en abanicos ligeros de doble fibra (2D).",
+      "touchupVariant": {
+        "label": "Retoque",
+        "priceCop": 60000
+      },
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, quiero agendar Extensiones de Pestañas Efecto 2D."
+    },
+    {
+      "id": "lash-efecto-3d",
+      "slug": "extensiones-pestanas-efecto-3d",
+      "name": "Efecto 3D",
+      "categoryKey": "lashes",
+      "routePath": "/extensiones-de-pestanas-zipaquira",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 140000,
+      "displayGroup": "official_priced",
+      "isMaintenance": false,
+      "shortDescription": "Nuevo set de extensiones con mayor densidad y definición en triple fibra (3D).",
+      "touchupVariant": {
+        "label": "Retoque",
+        "priceCop": 70000
+      },
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, quiero agendar Extensiones de Pestañas Efecto 3D."
+    },
+    {
+      "id": "lash-retiro",
+      "slug": "retiro-de-pestanas",
+      "name": "Retiro de pestañas",
+      "categoryKey": "lashes",
+      "routePath": "/extensiones-de-pestanas-zipaquira",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 20000,
+      "displayGroup": "official_priced",
+      "isMaintenance": true,
+      "shortDescription": "Remoción profesional y cuidadosa de extensiones en cabina.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, quiero agendar un Retiro de pestañas."
+    },
+    {
+      "id": "lash-volumen-ruso",
+      "slug": "extensiones-pestanas-volumen-ruso",
+      "name": "Volumen Ruso",
+      "categoryKey": "lashes",
+      "routePath": "/extensiones-de-pestanas-zipaquira",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "consult",
+      "priceCop": null,
+      "displayGroup": "consult_only",
+      "isMaintenance": false,
+      "shortDescription": "Técnica avanzada de volumen sujeta a valoración personalizada.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo consultar valoración y tarifa para Volumen Ruso."
+    },
+    {
+      "id": "lash-hawaiana-tecnologica",
+      "slug": "extensiones-pestanas-hawaiana-tecnologica",
+      "name": "Hawaiana / Tecnológica",
+      "categoryKey": "lashes",
+      "routePath": "/extensiones-de-pestanas-zipaquira",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "consult",
+      "priceCop": null,
+      "displayGroup": "consult_only",
+      "isMaintenance": false,
+      "shortDescription": "Aplicación con fibras tecnológicas sujeta a valoración previa en el Studio.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo consultar valoración y tarifa para pestañas Hawaiana / Tecnológica."
+    },
+    {
+      "id": "pmu-sombreado-polvo",
+      "slug": "tecnica-sombreado-efecto-polvo",
+      "name": "Técnica sombreado efecto polvo",
+      "categoryKey": "brows",
+      "routePath": "/micropigmentacion-de-cejas-zipaquira",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 300000,
+      "displayGroup": "official_priced",
+      "isMaintenance": false,
+      "shortDescription": "Micropigmentación de cejas con acabado suave y difuminado efecto polvo.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, quiero información para agendar Técnica sombreado efecto polvo."
+    },
+    {
+      "id": "pmu-pelo-a-pelo",
+      "slug": "tecnica-efecto-pelo-a-pelo",
+      "name": "Técnica efecto pelo a pelo",
+      "categoryKey": "brows",
+      "routePath": "/micropigmentacion-de-cejas-zipaquira",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 320000,
+      "displayGroup": "official_priced",
+      "isMaintenance": false,
+      "shortDescription": "Micropigmentación de cejas mediante trazos finos que recrean la dirección natural del vello.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, quiero información para agendar Técnica efecto pelo a pelo."
+    },
+    {
+      "id": "pmu-retoque-mes",
+      "slug": "retoques-del-mes-cejas",
+      "name": "Retoques del mes",
+      "categoryKey": "brows",
+      "routePath": "/micropigmentacion-de-cejas-zipaquira",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 90000,
+      "displayGroup": "official_priced",
+      "isMaintenance": true,
+      "shortDescription": "Sesión de control y perfeccionamiento al mes del procedimiento inicial.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, quiero agendar Retoques del mes en cejas."
+    },
+    {
+      "id": "pmu-retoque-anio",
+      "slug": "retoques-del-anio-cejas",
+      "name": "Retoques del año",
+      "categoryKey": "brows",
+      "routePath": "/micropigmentacion-de-cejas-zipaquira",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 160000,
+      "displayGroup": "official_priced",
+      "isMaintenance": true,
+      "shortDescription": "Mantenimiento anual de saturación y forma en micropigmentación de cejas.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, quiero agendar Retoques del año en cejas."
+    },
+    {
+      "id": "pmu-microlips",
+      "slug": "micropigmentacion-de-labios-microlips",
+      "name": "Micropigmentación de Labios (Microlips)",
+      "categoryKey": "brows",
+      "routePath": "/micropigmentacion-de-cejas-zipaquira",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "consult",
+      "priceCop": null,
+      "displayGroup": "consult_only",
+      "isMaintenance": false,
+      "shortDescription": "Armonización y revitalización de color labial mediante micropigmentación, sujeta a valoración personalizada.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo consultar valoración para Micropigmentación de Labios (Microlips)."
+    },
+    {
+      "id": "pmu-delineado-parpados",
+      "slug": "delineado-de-parpados",
+      "name": "Delineado de Párpados",
+      "categoryKey": "brows",
+      "routePath": "/micropigmentacion-de-cejas-zipaquira",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "consult",
+      "priceCop": null,
+      "displayGroup": "consult_only",
+      "isMaintenance": false,
+      "shortDescription": "Micropigmentación en línea de párpados sujeta a valoración personalizada.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo consultar valoración para Delineado de Párpados."
+    },
+    {
+      "id": "fm-capilar-diseno",
+      "slug": "micropigmentacion-capilar-diseno-inicial",
+      "name": "Micropigmentación Capilar — Diseño inicial",
+      "categoryKey": "for_men",
+      "routePath": "/for-men",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 1600000,
+      "displayGroup": "official_priced",
+      "isMaintenance": false,
+      "shortDescription": "Procedimiento inicial independiente de micropigmentación capilar masculina.",
+      "includes": [
+        "Valoración personalizada",
+        "Diseño de línea frontal",
+        "Primera sesión"
+      ],
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo agendar valoración para Micropigmentación Capilar — Diseño inicial."
+    },
+    {
+      "id": "fm-capilar-segunda-sesion",
+      "slug": "micropigmentacion-capilar-segunda-sesion",
+      "name": "Micropigmentación Capilar — Segunda sesión",
+      "categoryKey": "for_men",
+      "routePath": "/for-men",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 700000,
+      "displayGroup": "official_priced",
+      "isMaintenance": false,
+      "shortDescription": "Segunda sesión independiente para progresión de densidad y ajuste tonal capilar.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo agendar Micropigmentación Capilar — Segunda sesión."
+    },
+    {
+      "id": "fm-capilar-mantenimiento",
+      "slug": "micropigmentacion-capilar-retoques-mantenimiento",
+      "name": "Micropigmentación Capilar — Retoques de mantenimiento",
+      "categoryKey": "for_men",
+      "routePath": "/for-men",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 700000,
+      "displayGroup": "official_priced",
+      "isMaintenance": true,
+      "shortDescription": "Sesión independiente de mantenimiento para micropigmentación capilar.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo agendar Micropigmentación Capilar — Retoques de mantenimiento."
+    },
+    {
+      "id": "fm-cejas-pelo",
+      "slug": "diseno-densidad-cejas-pelo-a-pelo-hombre",
+      "name": "Diseño densidad de cejas pelo a pelo",
+      "categoryKey": "for_men",
+      "routePath": "/for-men",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 300000,
+      "displayGroup": "official_priced",
+      "isMaintenance": false,
+      "shortDescription": "Diseño masculino de densidad en cejas con acabado natural pelo a pelo.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo información sobre Diseño densidad de cejas pelo a pelo (For Men)."
+    },
+    {
+      "id": "fm-barba-densidad",
+      "slug": "densidad-de-barba",
+      "name": "Densidad de barba",
+      "categoryKey": "for_men",
+      "routePath": "/for-men",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 320000,
+      "displayGroup": "official_priced",
+      "isMaintenance": false,
+      "shortDescription": "Micropigmentación masculina para definición visual y densidad en zonas de barba.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo información sobre Densidad de barba (For Men)."
+    },
+    {
+      "id": "fm-retoque-mes",
+      "slug": "retoque-del-mes-for-men",
+      "name": "Retoque del mes",
+      "categoryKey": "for_men",
+      "routePath": "/for-men",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 90000,
+      "displayGroup": "official_priced",
+      "isMaintenance": true,
+      "shortDescription": "Sesión de retoque mensual para procedimientos masculinos de cejas o barba.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo agendar Retoque del mes (For Men)."
+    },
+    {
+      "id": "fm-retoque-anio",
+      "slug": "retoques-del-anio-for-men",
+      "name": "Retoques del año",
+      "categoryKey": "for_men",
+      "routePath": "/for-men",
+      "status": "published",
+      "isActive": true,
+      "pricingModel": "fixed",
+      "priceCop": 160000,
+      "displayGroup": "official_priced",
+      "isMaintenance": true,
+      "shortDescription": "Sesión de mantenimiento anual para procedimientos masculinos de cejas o barba.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo agendar Retoques del año (For Men)."
+    },
+    {
+      "id": "hist-laminado-cejas",
+      "slug": "laminado-de-cejas-historico",
+      "name": "Laminado de cejas",
+      "categoryKey": "brows",
+      "status": "draft",
+      "isActive": false,
+      "pricingModel": "consult",
+      "priceCop": null,
+      "displayGroup": "consult_only",
+      "isMaintenance": false,
+      "shortDescription": "Registro histórico de Instagram inactivo.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo consultar sobre Laminado de cejas."
+    },
+    {
+      "id": "hist-tecnica-mixta-cejas",
+      "slug": "tecnica-mixta-de-cejas-historico",
+      "name": "Técnica Mixta de cejas",
+      "categoryKey": "brows",
+      "status": "draft",
+      "isActive": false,
+      "pricingModel": "consult",
+      "priceCop": null,
+      "displayGroup": "consult_only",
+      "isMaintenance": false,
+      "shortDescription": "Registro histórico de Instagram inactivo.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo consultar sobre Técnica Mixta de cejas."
+    },
+    {
+      "id": "hist-estetica-facial",
+      "slug": "estetica-facial-historico",
+      "name": "Estética Facial",
+      "categoryKey": "facial_wax",
+      "status": "draft",
+      "isActive": false,
+      "pricingModel": "consult",
+      "priceCop": null,
+      "displayGroup": "consult_only",
+      "isMaintenance": false,
+      "shortDescription": "Registro histórico de Instagram inactivo.",
+      "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo consultar sobre Estética Facial."
+    }
+  ],
+  "boutique": {
+    "routePath": "/boutique",
+    "statusNotice": "Selección de referencia en validación comercial con el Studio. Precios sugeridos sujetos a confirmación; consulta disponibilidad directamente por WhatsApp.",
+    "categories": [
+      {
+        "id": "cat-limpieza-pestanas",
+        "name": "Limpieza y Cuidado de Mirada",
+        "description": "Elementos cotidianos de referencia para pestañas y cejas."
+      },
+      {
+        "id": "cat-descanso",
+        "name": "Accesorios de Descanso",
+        "description": "Complementos textiles suaves para el cuidado nocturno."
+      },
+      {
+        "id": "cat-post-pmu",
+        "name": "Cuidado Diario Post-PMU",
+        "description": "Artículos de referencia para rutina posterior a micropigmentación."
+      }
+    ],
+    "products": [
+      {
+        "id": "btq-lash-shampoo",
+        "categoryId": "cat-limpieza-pestanas",
+        "name": "Kit de Limpieza para Pestañas (Lash Shampoo + Brocha)",
+        "commercialStatus": "proposed_research",
+        "status": "published",
+        "isActive": true,
+        "priceCop": 59000,
+        "description": "Kit de referencia compuesto por espuma limpiadora para pestañas y brocha aplicadora.",
+        "mediaId": "ed-btq-lash-shampoo",
+        "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo consultar por el Kit de Limpieza para Pestañas (Lash Shampoo + Brocha)."
+      },
+      {
+        "id": "btq-antifaz-3d",
+        "categoryId": "cat-descanso",
+        "name": "Antifaz Contorneado 3D",
+        "commercialStatus": "proposed_research",
+        "status": "published",
+        "isActive": true,
+        "priceCop": 49000,
+        "description": "Antifaz de descanso de referencia con cavidad ocular contorneada.",
+        "mediaId": "ed-btq-antifaz-3d",
+        "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo consultar por el Antifaz Contorneado 3D."
+      },
+      {
+        "id": "btq-funda-seda",
+        "categoryId": "cat-descanso",
+        "name": "Funda de Almohada en Satín / Seda",
+        "commercialStatus": "proposed_research",
+        "status": "published",
+        "isActive": true,
+        "priceCop": 69000,
+        "description": "Funda de almohada de referencia en tejido suave tipo satín o seda.",
+        "mediaId": "ed-btq-funda-seda",
+        "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo consultar por la Funda de Almohada en Satín / Seda."
+      },
+      {
+        "id": "btq-balsamo-pmu",
+        "categoryId": "cat-post-pmu",
+        "name": "Bálsamo de Cuidado Diario Post-PMU",
+        "commercialStatus": "proposed_research",
+        "status": "published",
+        "isActive": true,
+        "priceCop": 49000,
+        "description": "Bálsamo tópico de referencia para cuidado domiciliario según indicaciones del Studio.",
+        "mediaId": "ed-btq-balsamo-pmu",
+        "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo consultar por el Bálsamo de Cuidado Diario Post-PMU."
+      },
+      {
+        "id": "btq-serum-cejas",
+        "categoryId": "cat-limpieza-pestanas",
+        "name": "Sérum para Cejas y Pestañas",
+        "commercialStatus": "proposed_research",
+        "status": "published",
+        "isActive": true,
+        "priceCop": 79000,
+        "description": "Sérum cosmético de referencia de aplicación diaria para cejas y pestañas.",
+        "mediaId": "ed-btq-serum-cejas",
+        "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo consultar por el Sérum para Cejas y Pestañas."
+      }
+    ]
+  }
+}
