@@ -70,21 +70,21 @@
     },
     {
       "id": "studio-fachada-1",
-      "src": "/assets/studio/FotoFachada1.jpeg",
+      "src": "/assets/studio/FotoFachada1.webp",
       "alt": "Fachada Studio Leidy Sáenz en Zipaquirá — vista principal",
       "assetOrigin": "studio_real",
       "representsRealStudio": true
     },
     {
       "id": "studio-fachada-2",
-      "src": "/assets/studio/FotoFachada2.jpeg",
+      "src": "/assets/studio/FotoFachada2.webp",
       "alt": "Fachada Studio Leidy Sáenz en Zipaquirá — vista lateral",
       "assetOrigin": "studio_real",
       "representsRealStudio": true
     },
     {
       "id": "studio-leidy-retrato",
-      "src": "/assets/studio/LeidyRetrato.jpg",
+      "src": "/assets/studio/LeidyRetrato.webp",
       "alt": "Leidy Sáenz en Studio Leidy Sáenz, Zipaquirá",
       "assetOrigin": "studio_real",
       "representsRealStudio": true
@@ -97,6 +97,13 @@
       "representsRealStudio": false
     },
     {
+      "id": "ed-cejas-2",
+      "src": "/assets/editorial/cejas-editorial2.webp",
+      "alt": "Composición editorial de diseño y micropigmentación sutil de cejas",
+      "assetOrigin": "editorial_licensed",
+      "representsRealStudio": false
+    },
+    {
       "id": "ed-pestanas",
       "src": "/assets/editorial/pestanas-editorial.webp",
       "alt": "Referencia editorial de extensiones de pestañas de acabado sutil",
@@ -104,9 +111,30 @@
       "representsRealStudio": false
     },
     {
+      "id": "ed-pestanas-2",
+      "src": "/assets/editorial/pestanas-editorial2.webp",
+      "alt": "Detalle editorial de extensiones de pestañas con curvatura armónica",
+      "assetOrigin": "editorial_licensed",
+      "representsRealStudio": false
+    },
+    {
       "id": "ed-depilacion",
       "src": "/assets/editorial/depilacion-editorial.webp",
       "alt": "Referencia editorial de cuidado facial y perfilado delicado de cejas",
+      "assetOrigin": "editorial_licensed",
+      "representsRealStudio": false
+    },
+    {
+      "id": "ed-depilacion-2",
+      "src": "/assets/editorial/depilacion-editorial2.webp",
+      "alt": "Atmósfera arquitectónica cálida en madera acanalada y travertino de inspiración editorial",
+      "assetOrigin": "editorial_licensed",
+      "representsRealStudio": false
+    },
+    {
+      "id": "ed-lips",
+      "src": "/assets/editorial/lips-editorial.webp",
+      "alt": "Referencia editorial de revitalización labial sutil para valoración de Microlips",
       "assetOrigin": "editorial_licensed",
       "representsRealStudio": false
     },

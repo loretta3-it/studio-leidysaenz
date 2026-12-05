@@ -2,21 +2,24 @@ import { BoutiqueCatalog } from "../components/boutique/BoutiqueCatalog";
 
 export function BoutiquePage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 space-y-10">
-      <header className="space-y-3 border-b border-gold-accent/35 pb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-accessible">
-          Studio Leidy Sáenz · Zipaquirá
-        </p>
-        <h1 className="font-display text-4xl sm:text-5xl font-medium text-obsidian-ink">
-          Boutique · Cuidado en Casa
-        </h1>
-        <p className="max-w-2xl text-sm sm:text-base text-graphite leading-relaxed">
-          Artículos complementarios de referencia para acompañar tu rutina
-          diaria de pestañas, cejas y descanso en casa.
-        </p>
-      </header>
+    <div className="bg-travertine-bright">
+      <section className="mx-auto max-w-7xl px-5 pb-24 pt-12 sm:px-8 lg:px-12 lg:pt-16">
+        <header className="max-w-3xl pb-12">
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-gold-accessible">
+            Cuidado en Casa · Studio Leidy Sáenz
+          </p>
+          <h1 className="mt-4 font-display text-4xl font-light leading-[1.05] text-obsidian-ink sm:text-6xl">
+            Boutique
+          </h1>
+          <p className="mt-5 text-base leading-relaxed text-graphite">
+            Artículos complementarios de referencia para la limpieza de pestañas, descanso nocturno y cuidado diario posterior a micropigmentación.
+          </p>
+        </header>
 
-      <BoutiqueCatalog />
+        <BoutiqueCatalog />
+      </section>
     </div>
   );
 }
+
+export default BoutiquePage;

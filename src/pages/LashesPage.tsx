@@ -1,72 +1,61 @@
-import { getServicesByRoute } from "../config/publicData";
+import { getPublicSiteData, getServicesByRoute } from "../config/publicData";
 import { GovernedImage } from "../components/media/GovernedImage";
 import { ConsultOnlyBlock } from "../components/services/ConsultOnlyBlock";
 import { ServicePriceList } from "../components/services/ServicePriceList";
 
 export function LashesPage() {
+  const { studio } = getPublicSiteData();
   const { officialPriced, consultOnly } = getServicesByRoute(
     "/extensiones-de-pestanas-zipaquira"
   );
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 space-y-12">
-      <header className="grid grid-cols-1 items-center gap-8 border-b border-gold-accent/35 pb-10 lg:grid-cols-12">
-        <div className="space-y-4 lg:col-span-7">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-accessible">
-            Studio Leidy Sáenz · Zipaquirá
-          </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-medium text-obsidian-ink">
-            Extensiones de Pestañas
-          </h1>
-          <p className="max-w-2xl text-sm sm:text-base text-graphite leading-relaxed">
-            Sets personalizados desde acabado clásico natural hasta efectos 2D,
-            3D y técnicas avanzadas sujetas a valoración en cabina.
-          </p>
+    <div className="bg-travertine-bright">
+      {/* Encabezado Editorial con ed-pestanas-2 */}
+      <section className="mx-auto max-w-7xl px-5 pb-16 pt-12 sm:px-8 lg:px-12 lg:pb-24 lg:pt-16">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-gold-accessible">
+              Diseño de Mirada en Zipaquirá
+            </p>
+            <h1 className="mt-4 font-display text-4xl font-light leading-[1.05] text-obsidian-ink sm:text-6xl">
+              Extensiones de Pestañas
+            </h1>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-graphite">
+              Aplicación cuidadosa en sets Clásica, Efecto 2D y Efecto 3D con tarifas transparentes de retoque, además de técnicas especializadas sujetas a valoración en cabina.
+            </p>
+          </div>
 
-          <nav
-            aria-label="Secciones de la página"
-            className="flex flex-wrap gap-2 pt-2"
-          >
-            <a
-              href="#servicios"
-              className="inline-flex min-h-11 items-center border border-gold-accent/45 bg-sand/60 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-obsidian-ink hover:bg-sand"
-            >
-              Nuevos Sets y Retoques
-            </a>
-            <a
-              href="#retoques"
-              className="inline-flex min-h-11 items-center border border-gold-accent/45 bg-sand/60 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-obsidian-ink hover:bg-sand"
-            >
-              Retiro en Cabina
-            </a>
-            {consultOnly.length > 0 && (
-              <a
-                href="#otras-tecnicas"
-                className="inline-flex min-h-11 items-center border border-gold-accent/45 bg-sand/60 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-obsidian-ink hover:bg-sand"
-              >
-                Otras técnicas
-              </a>
-            )}
-          </nav>
+          <div className="lg:col-span-5">
+            <GovernedImage
+              mediaId="ed-pestanas-2"
+              aspectClass="aspect-[4/5]"
+              priority
+            />
+          </div>
         </div>
+      </section>
 
-        <div className="lg:col-span-5">
-          <GovernedImage
-            mediaId="ed-pestanas"
-            priority
-            aspectClass="aspect-[4/3]"
-            fallbackLabel="Extensiones de Pestañas"
-          />
-        </div>
-      </header>
+      {/* Carta Oficial de Pestañas */}
+      <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:px-12 lg:pb-24">
+        <ServicePriceList
+          eyebrow="Nuevos Sets, Retoques y Retiro"
+          title="Carta de extensiones de pestañas"
+          subtitle="Cada diseño se adapta a la longitud y curvatura de tu pestaña natural para conservar ligereza y confort."
+          priceValidityLabel={studio.priceValidityLabel}
+          services={officialPriced}
+        />
+      </section>
 
-      <ServicePriceList
-        services={officialPriced}
-        mainTitle="Sets de Pestañas"
-        maintenanceTitle="Cuidado y Retiro en Cabina"
+      {/* Técnicas Sujetas a Valoración */}
+      <ConsultOnlyBlock
+        eyebrow="Técnicas Especializadas"
+        title="Volumen Ruso y Fibras Tecnológicas"
+        subtitle="Estas aplicaciones se evalúan de forma personalizada según las características de tus pestañas naturales y el efecto deseado."
+        services={consultOnly}
       />
-
-      <ConsultOnlyBlock consultOnly={consultOnly} />
     </div>
   );
 }
+
+export default LashesPage;

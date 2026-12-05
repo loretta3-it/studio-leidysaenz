@@ -5,13 +5,37 @@ import { sanitizeSiteConfig } from "../../scripts/build-public-data";
 import { formatCop } from "../../src/lib/formatters";
 import { buildWhatsAppLink } from "../../src/lib/whatsapp";
 
-describe("Studio Leidy Sáenz — V0.2 Core Data & Catalog Coverage", () => {
-  it("validates authoritative siteConfig.json with 6 routes, 27 services, 15 media assets and 5 boutique items", () => {
+describe("Studio Leidy Sáenz — V0.3 Core Data & Catalog Coverage", () => {
+  it("validates authoritative siteConfig.json with 6 routes, 27 services, 19 media assets and 5 boutique items", () => {
     const parsed = SiteConfigSchema.parse(rawSiteConfig);
     expect(parsed.routes).toHaveLength(6);
     expect(parsed.services).toHaveLength(27);
-    expect(parsed.mediaRegistry).toHaveLength(15);
+    expect(parsed.mediaRegistry).toHaveLength(19);
     expect(parsed.boutique.products).toHaveLength(5);
+
+    const mediaById = new Map(parsed.mediaRegistry.map((m) => [m.id, m]));
+    expect(mediaById.get("studio-fachada-1")?.src).toBe(
+      "/assets/studio/FotoFachada1.webp"
+    );
+    expect(mediaById.get("studio-fachada-2")?.src).toBe(
+      "/assets/studio/FotoFachada2.webp"
+    );
+    expect(mediaById.get("studio-leidy-retrato")?.src).toBe(
+      "/assets/studio/LeidyRetrato.webp"
+    );
+
+    for (const newId of [
+      "ed-cejas-2",
+      "ed-pestanas-2",
+      "ed-depilacion-2",
+      "ed-lips",
+    ]) {
+      const asset = mediaById.get(newId);
+      expect(asset).toBeDefined();
+      expect(asset?.assetOrigin).toBe("editorial_licensed");
+      expect(asset?.representsRealStudio).toBe(false);
+      expect(asset?.src.endsWith(".webp")).toBe(true);
+    }
   });
 
   it("publishes 24 active services (including Microlips strictly as consult_only with priceCop: null) and strips the 3 IG historical drafts", () => {

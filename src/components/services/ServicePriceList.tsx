@@ -1,182 +1,160 @@
 import type { ServiceItem } from "../../config/schema";
-import { getPublicSiteData } from "../../config/publicData";
 import { formatCop } from "../../lib/formatters";
 import { buildWhatsAppLink } from "../../lib/whatsapp";
 import { WhatsAppIcon } from "../ui/WhatsAppIcon";
 
 export interface ServicePriceListProps {
+  readonly eyebrow?: string;
+  readonly title?: string;
+  readonly subtitle?: string;
+  readonly priceValidityLabel?: string;
   readonly services: readonly ServiceItem[];
-  readonly mainTitle?: string;
-  readonly mainSectionId?: string;
-  readonly maintenanceTitle?: string;
-  readonly maintenanceSectionId?: string;
-  readonly theme?: "light" | "dark";
-}
-
-function ServiceCardItem({
-  service,
-  isDark,
-}: {
-  readonly service: ServiceItem;
-  readonly isDark: boolean;
-}) {
-  const wa = buildWhatsAppLink(service.whatsappPrefill);
-
-  return (
-    <article
-      className={`flex flex-col justify-between border p-5 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
-        isDark
-          ? "border-gold-accent/25 bg-[#1C1B19]"
-          : "border-gold-accent/30 bg-[#FAF7F2] ring-1 ring-gold-accent/15"
-      }`}
-    >
-      <div>
-        <div className="flex items-baseline justify-between gap-4">
-          <h3
-            className={`font-display text-xl sm:text-2xl font-medium ${
-              isDark ? "text-[#F2EFEA]" : "text-obsidian-ink"
-            }`}
-          >
-            {service.name}
-          </h3>
-          {service.priceCop !== null && (
-            <span
-              className={`shrink-0 text-sm sm:text-base font-semibold tabular-nums ${
-                isDark ? "text-[#F2EFEA]" : "text-obsidian-ink"
-              }`}
-            >
-              {formatCop(service.priceCop)}
-            </span>
-          )}
-        </div>
-
-        <p
-          className={`mt-2 text-sm leading-relaxed ${
-            isDark ? "text-[#F2EFEA]/80" : "text-graphite"
-          }`}
-        >
-          {service.shortDescription}
-        </p>
-
-        {service.touchupVariant && (
-          <p
-            className={`mt-2.5 inline-block border border-gold-accent/35 px-2.5 py-0.5 text-xs font-medium tabular-nums ${
-              isDark ? "text-[#F2EFEA]/90" : "bg-sand/65 text-gold-accessible"
-            }`}
-          >
-            {service.touchupVariant.label}:{" "}
-            {formatCop(service.touchupVariant.priceCop)}
-          </p>
-        )}
-
-        {service.includes && service.includes.length > 0 && (
-          <ul
-            className={`mt-3 space-y-1 text-xs ${
-              isDark ? "text-[#F2EFEA]/80" : "text-graphite"
-            }`}
-          >
-            {service.includes.map((inc) => (
-              <li key={inc} className="flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="inline-block h-1.5 w-1.5 rounded-full bg-gold-accent"
-                />
-                <span>{inc}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-
-      <div className="mt-5 border-t border-gold-accent/20 pt-3">
-        <a
-          href={wa.href}
-          target={wa.target}
-          rel={wa.rel}
-          className={`inline-flex min-h-11 items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
-            isDark
-              ? "text-[#F2EFEA] hover:text-gold-accent"
-              : "text-gold-accessible hover:text-obsidian-ink"
-          }`}
-        >
-          <WhatsAppIcon className="h-4 w-4" />
-          <span>Agendar</span>
-        </a>
-      </div>
-    </article>
-  );
+  readonly tone?: "light" | "dark";
 }
 
 export function ServicePriceList({
+  eyebrow,
+  title,
+  subtitle,
+  priceValidityLabel,
   services,
-  mainTitle = "Servicios Principales",
-  mainSectionId = "servicios",
-  maintenanceTitle = "Retoques y Mantenimiento",
-  maintenanceSectionId = "retoques",
-  theme = "light",
+  tone = "light",
 }: ServicePriceListProps) {
-  const { studio } = getPublicSiteData();
-  const isDark = theme === "dark";
+  if (services.length === 0) {
+    return null;
+  }
 
-  const primaryServices = services.filter((s) => !s.isMaintenance);
-  const maintenanceServices = services.filter((s) => s.isMaintenance);
+  const isDark = tone === "dark";
+  const headingColor = isDark ? "text-travertine-bright" : "text-obsidian-ink";
+  const bodyColor = isDark ? "text-travertine/75" : "text-graphite";
+  const eyebrowColor = isDark ? "text-gold-accent" : "text-gold-accessible";
+  const dividerClass = isDark
+    ? "divide-gold-accent/25 border-gold-accent/25"
+    : "divide-gold-accent/30 border-gold-accent/30";
 
   return (
-    <div className="space-y-12">
-      {primaryServices.length > 0 && (
-        <section id={mainSectionId} className="scroll-mt-24 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-gold-accent/40 pb-3">
-            <h2
-              className={`font-display text-2xl sm:text-3xl font-medium ${
-                isDark ? "text-[#F2EFEA]" : "text-obsidian-ink"
-              }`}
-            >
-              {mainTitle}
-            </h2>
+    <section className="w-full">
+      {(eyebrow || title || subtitle) && (
+        <div className="mb-8 max-w-2xl">
+          {eyebrow && (
             <p
-              className={`text-xs ${
-                isDark ? "text-[#F2EFEA]/75" : "text-graphite"
-              }`}
+              className={`text-[11px] font-medium uppercase tracking-[0.22em] ${eyebrowColor}`}
             >
-              {studio.priceValidityLabel}
+              {eyebrow}
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {primaryServices.map((service) => (
-              <ServiceCardItem
-                key={service.id}
-                service={service}
-                isDark={isDark}
-              />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {maintenanceServices.length > 0 && (
-        <section id={maintenanceSectionId} className="scroll-mt-24 space-y-6">
-          <div className="border-b border-gold-accent/40 pb-3">
+          )}
+          {title && (
             <h2
-              className={`font-display text-2xl sm:text-3xl font-medium ${
-                isDark ? "text-[#F2EFEA]" : "text-obsidian-ink"
-              }`}
+              className={`mt-2.5 font-display text-3xl font-light sm:text-4xl ${headingColor}`}
             >
-              {maintenanceTitle}
+              {title}
             </h2>
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {maintenanceServices.map((service) => (
-              <ServiceCardItem
-                key={service.id}
-                service={service}
-                isDark={isDark}
-              />
-            ))}
-          </div>
-        </section>
+          )}
+          {subtitle && (
+            <p className={`mt-3 text-base leading-relaxed ${bodyColor}`}>
+              {subtitle}
+            </p>
+          )}
+        </div>
       )}
-    </div>
+
+      <ul className={`divide-y border-y ${dividerClass}`}>
+        {services.map((service) => {
+          const wa = buildWhatsAppLink(service.whatsappPrefill);
+
+          return (
+            <li key={service.id} className="py-6 sm:py-7">
+              <div className="flex flex-col gap-4 md:flex-row md:items-baseline md:justify-between md:gap-10">
+                {/* Nombre, alcance y detalles */}
+                <div className="max-w-2xl flex-1">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <h3
+                      className={`font-display text-2xl font-normal sm:text-[1.65rem] ${headingColor}`}
+                    >
+                      {service.name}
+                    </h3>
+                    {service.isMaintenance && (
+                      <span
+                        className={`text-[11px] uppercase tracking-[0.18em] ${eyebrowColor}`}
+                      >
+                        Mantenimiento
+                      </span>
+                    )}
+                  </div>
+
+                  <p className={`mt-2 text-base leading-relaxed ${bodyColor}`}>
+                    {service.shortDescription}
+                  </p>
+
+                  {service.includes && service.includes.length > 0 && (
+                    <p className={`mt-2.5 text-sm ${bodyColor}`}>
+                      <span className={`font-medium ${headingColor}`}>
+                        Incluye:{" "}
+                      </span>
+                      {service.includes.join(" · ")}
+                    </p>
+                  )}
+
+                  {service.touchupVariant && (
+                    <p
+                      className={`mt-2 text-sm tabular-nums ${
+                        isDark ? "text-gold-accent" : "text-gold-accessible"
+                      }`}
+                    >
+                      {service.touchupVariant.label}:{" "}
+                      <span className="font-medium">
+                        {formatCop(service.touchupVariant.priceCop)}
+                      </span>
+                    </p>
+                  )}
+                </div>
+
+                {/* Tarifa oficial + acción WhatsApp */}
+                <div className="flex flex-wrap items-center justify-between gap-5 pt-1 md:shrink-0 md:justify-end md:gap-8 md:pt-0">
+                  <div className="text-left md:text-right">
+                    {typeof service.priceCop === "number" ? (
+                      <span
+                        className={`font-sans text-lg font-medium tabular-nums tracking-tight ${headingColor}`}
+                      >
+                        {formatCop(service.priceCop)}
+                      </span>
+                    ) : (
+                      <span
+                        className={`text-xs font-medium uppercase tracking-[0.18em] ${eyebrowColor}`}
+                      >
+                        Sujeto a valoración
+                      </span>
+                    )}
+                  </div>
+
+                  <a
+                    href={wa.href}
+                    target={wa.target}
+                    rel={wa.rel}
+                    aria-label={`Agendar ${service.name} por WhatsApp`}
+                    className={`inline-flex items-center gap-2 border-b pb-1 text-sm font-medium tracking-wide transition-colors ${
+                      isDark
+                        ? "border-gold-accent/60 text-travertine-bright hover:border-gold-accent hover:text-gold-accent"
+                        : "border-obsidian-ink/40 text-obsidian-ink hover:border-gold-accessible hover:text-gold-accessible"
+                    }`}
+                  >
+                    <WhatsAppIcon className="h-4 w-4" />
+                    <span>Agendar</span>
+                  </a>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      {priceValidityLabel && (
+        <p className={`mt-4 text-xs tracking-wide ${bodyColor}`}>
+          {priceValidityLabel}
+        </p>
+      )}
+    </section>
   );
 }
+
+export default ServicePriceList;

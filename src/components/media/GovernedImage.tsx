@@ -1,43 +1,41 @@
-import { useState } from "react";
 import { getMediaAsset } from "../../config/publicData";
 
 export interface GovernedImageProps {
   readonly mediaId: string;
-  readonly className?: string;
-  readonly priority?: boolean;
+  readonly variant?: "default" | "inlineLogo";
   readonly aspectClass?: string;
-  readonly fallbackLabel?: string;
-  readonly variant?: "card" | "inlineLogo";
+  readonly aspectClassName?: string;
+  readonly shape?: "rect" | "arch";
+  readonly objectPosition?: string;
+  readonly hideCaption?: boolean;
+  readonly zoomOnHover?: boolean;
+  readonly priority?: boolean;
   readonly tone?: "light" | "dark";
-  readonly framed?: boolean;
+  readonly className?: string;
+  readonly imgClassName?: string;
 }
 
 export function GovernedImage({
   mediaId,
-  className = "",
+  variant = "default",
+  aspectClass,
+  aspectClassName,
+  shape = "rect",
+  objectPosition = "object-center",
+  hideCaption = false,
+  zoomOnHover = false,
   priority = false,
-  aspectClass = "aspect-[4/3]",
-  fallbackLabel,
-  variant = "card",
   tone = "light",
-  framed = false,
+  className = "",
+  imgClassName = "",
 }: GovernedImageProps) {
   const asset = getMediaAsset(mediaId);
-  const [hasError, setHasError] = useState(false);
-
-  const showFallback = !asset || hasError;
-  const isEditorialReference =
-    asset?.assetOrigin === "editorial_licensed" &&
-    asset.representsRealStudio === false;
-  const isDark = tone === "dark";
 
   if (variant === "inlineLogo") {
-    if (showFallback) {
+    if (!asset) {
       return (
-        <span
-          className={`font-display text-2xl sm:text-3xl font-semibold tracking-wide text-current ${className}`}
-        >
-          {fallbackLabel ?? "Studio Leidy Sáenz"}
+        <span className="font-display text-2xl font-normal tracking-wide text-obsidian-ink">
+          Studio Leidy Sáenz
         </span>
       );
     }
@@ -47,71 +45,64 @@ export function GovernedImage({
         src={asset.src}
         alt={asset.alt}
         loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "auto"}
         decoding="async"
-        onError={() => setHasError(true)}
-        className={className}
+        className={imgClassName || className || "h-9 w-auto object-contain"}
       />
     );
   }
 
-  return (
-    <figure className="w-full">
+  const resolvedAspect = aspectClass ?? aspectClassName ?? "aspect-[4/5]";
+  const shapeClass = shape === "arch" ? "rounded-t-full" : "rounded-none";
+  const surfaceBg =
+    tone === "dark" ? "bg-[#1D1C1A]" : "bg-sand/60";
+  const captionColor =
+    tone === "dark" ? "text-travertine/65" : "text-graphite";
+
+  if (!asset) {
+    return (
       <div
-        className={`relative w-full overflow-hidden border ${
-          isDark
-            ? "border-gold-accent/45 bg-[#1E1D1B]"
-            : "border-gold-accent/40 bg-sand"
-        } ${
-          framed
-            ? "ring-1 ring-gold-accent/25 ring-offset-4 ring-offset-travertine shadow-xl shadow-obsidian-ink/10"
-            : "shadow-sm"
-        } ${aspectClass}`}
+        role="img"
+        aria-label="Espacio visual Studio Leidy Sáenz"
+        className={`flex items-center justify-center ${shapeClass} ${resolvedAspect} ${surfaceBg} ${className}`.trim()}
       >
-        {showFallback ? (
-          <div
-            role="img"
-            aria-label={asset?.alt ?? fallbackLabel ?? "Studio Leidy Sáenz"}
-            className="flex h-full w-full flex-col items-center justify-center p-6 text-center select-none bg-architectural-grid"
-          >
-            <span className="mb-3 h-px w-10 bg-gold-accent/80" aria-hidden="true" />
-            <span
-              className={`font-display text-lg sm:text-xl italic ${
-                isDark ? "text-[#F2EFEA]" : "text-obsidian-ink"
-              }`}
-            >
-              {fallbackLabel ?? "Studio Leidy Sáenz"}
-            </span>
-            <span
-              className={`mt-1 text-[11px] uppercase tracking-[0.2em] ${
-                isDark ? "text-[#F2EFEA]/75" : "text-graphite"
-              }`}
-            >
-              Zipaquirá
-            </span>
-          </div>
-        ) : (
-          <img
-            src={asset.src}
-            alt={asset.alt}
-            loading={priority ? "eager" : "lazy"}
-            fetchPriority={priority ? "high" : "auto"}
-            decoding="async"
-            onError={() => setHasError(true)}
-            className={`h-full w-full object-cover object-center transition-transform duration-500 ${className}`}
-          />
-        )}
+        <span className="font-display text-sm italic tracking-wide text-graphite">
+          Studio Leidy Sáenz
+        </span>
+      </div>
+    );
+  }
+
+  const showEditorialNote =
+    asset.assetOrigin === "editorial_licensed" &&
+    !asset.representsRealStudio &&
+    !hideCaption;
+
+  return (
+    <figure className={`m-0 ${className}`.trim()}>
+      <div className={`overflow-hidden ${shapeClass} ${resolvedAspect} ${surfaceBg}`}>
+        <img
+          src={asset.src}
+          alt={asset.alt}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
+          decoding={priority ? "sync" : "async"}
+          className={`h-full w-full object-cover ${objectPosition} ${
+            zoomOnHover
+              ? "transition-transform duration-700 ease-out group-hover:scale-[1.03] hover:scale-[1.03]"
+              : ""
+          } ${imgClassName}`.trim()}
+        />
       </div>
 
-      {isEditorialReference && (
+      {showEditorialNote && (
         <figcaption
-          className={`mt-2 text-xs ${
-            isDark ? "text-[#F2EFEA]/75" : "text-graphite"
-          }`}
+          className={`mt-2.5 text-xs leading-relaxed tracking-wide ${captionColor}`}
         >
-          Imagen editorial de referencia
+          Imagen editorial de referencia. No corresponde a un resultado clínico del Studio.
         </figcaption>
       )}
     </figure>
   );
 }
+
+export default GovernedImage;
