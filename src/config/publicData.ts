@@ -1,6 +1,7 @@
 import { PUBLIC_SITE_DATA } from "../data/publicSiteData.generated";
 import type {
   BoutiqueItem,
+  GalleryItem,
   MediaAsset,
   PublicRoutePath,
   PublicSiteData,
@@ -22,16 +23,18 @@ export function getServicesByRoute(routePath: PublicRoutePath): {
   readonly consultOnly: readonly ServiceItem[];
 } {
   const matching = PUBLIC_SITE_DATA.services.filter(
-    (s) => s.routePath === routePath
+    (s) => s.routePath === routePath,
   );
   return {
-    officialPriced: matching.filter((s) => s.displayGroup === "official_priced"),
+    officialPriced: matching.filter(
+      (s) => s.displayGroup === "official_priced",
+    ),
     consultOnly: matching.filter((s) => s.displayGroup === "consult_only"),
   };
 }
 
 export function getServicesByCategory(
-  categoryKey: ServiceCategory
+  categoryKey: ServiceCategory,
 ): readonly ServiceItem[] {
   return PUBLIC_SITE_DATA.services.filter((s) => s.categoryKey === categoryKey);
 }
@@ -54,4 +57,14 @@ export function getBoutiqueCatalog(): {
 
 export function getMediaAsset(id: string): MediaAsset | undefined {
   return PUBLIC_SITE_DATA.mediaRegistry.find((m) => m.id === id);
+}
+
+export function getGalleryItems(
+  categoryKey?: ServiceCategory,
+): readonly GalleryItem[] {
+  const items = PUBLIC_SITE_DATA.galleryItems ?? [];
+  if (!categoryKey) {
+    return items;
+  }
+  return items.filter((item) => item.categoryKeys.includes(categoryKey));
 }

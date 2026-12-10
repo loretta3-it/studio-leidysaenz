@@ -2,261 +2,289 @@ import { Link } from "react-router";
 import { ArrowRight, ArrowUpRight, Clock, MapPin } from "lucide-react";
 import {
   getPublicSiteData,
-  getServicesByRoute,
+  getServicesByCategory,
 } from "../config/publicData";
-import type { PublicRoutePath, ServiceItem } from "../config/schema";
 import { formatCop } from "../lib/formatters";
 import { buildWhatsAppLink } from "../lib/whatsapp";
+import { BeforeAfterReveal } from "../components/media/BeforeAfterReveal";
 import { GovernedImage } from "../components/media/GovernedImage";
 import { WhatsAppIcon } from "../components/ui/WhatsAppIcon";
 
-function getStartingPrice(items: readonly ServiceItem[]): number | null {
-  const prices = items
-    .map((item) => item.priceCop)
-    .filter((p): p is number => typeof p === "number" && p > 0);
-  if (prices.length === 0) return null;
-  return Math.min(...prices);
+interface EditorialServiceColumn {
+  key: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  mediaId: string;
+  to: string;
+  fromPriceCop: number | null;
 }
 
-const VERIFIED_PILLARS = [
+interface AtelierPillar {
+  number: string;
+  title: string;
+  description: string;
+}
+
+const ATELIER_PILLARS: readonly AtelierPillar[] = [
   {
-    numeral: "01",
+    number: "01",
     title: "Diseño personalizado con medidas",
     description:
-      "Cada procedimiento parte de las proporciones reales de tu rostro para lograr trazos equilibrados y un acabado fiel a tu expresión.",
+      "Cada procedimiento parte de la estructura y proporciones reales de tu rostro antes de definir trazos, curvaturas o densidad.",
   },
   {
-    numeral: "02",
+    number: "02",
     title: "Atención directa y sin afanes",
     description:
-      "Trabajamos con agenda programada para dedicar el tiempo que cada detalle requiere, en una sesión tranquila y enfocada en ti.",
+      "Sesiones programadas con dedicación exclusiva para valorar tu piel, escuchar tus expectativas y trabajar con precisión.",
   },
   {
-    numeral: "03",
+    number: "03",
     title: "Un espacio pensado para ti",
     description:
-      "Disfruta un ambiente cálido y acogedor con barra de café en Zipaquirá, concebido para que tu cita sea una pausa de bienestar.",
+      "Un ambiente cálido, sereno y privado con barra de café en Zipaquirá, concebido para que disfrutes tu cita con total calma.",
   },
   {
-    numeral: "04",
+    number: "04",
     title: "Acompañamiento real",
     description:
-      "Recibes orientación clara en tu valoración previa y seguimiento cercano para tus cuidados posteriores y sesiones de retoque.",
+      "Orientación clara antes de tu cita y seguimiento cercano durante tu proceso de cuidado posterior y sesiones de control.",
   },
-] as const;
+];
+
+const GOOGLE_EXPERIENCES_URL = "https://share.google/jsjXvzkfnWg4kloGH";
+
+function getMinimumFixedPrice(
+  prices: readonly (number | null)[],
+): number | null {
+  const valid = prices.filter(
+    (price): price is number => typeof price === "number" && price > 0,
+  );
+  if (valid.length === 0) {
+    return null;
+  }
+  return Math.min(...valid);
+}
 
 export function HomePage() {
   const { studio } = getPublicSiteData();
 
-  const browsRoute = getServicesByRoute("/micropigmentacion-de-cejas-zipaquira");
-  const lashesRoute = getServicesByRoute("/extensiones-de-pestanas-zipaquira");
-  const waxRoute = getServicesByRoute("/depilacion-facial-zipaquira");
+  const browsServices = getServicesByCategory("brows");
+  const lashesServices = getServicesByCategory("lashes");
+  const facialWaxServices = getServicesByCategory("facial_wax");
 
-  const serviceTriptych: ReadonlyArray<{
-    readonly numeral: string;
-    readonly title: string;
-    readonly path: PublicRoutePath;
-    readonly mediaId: string;
-    readonly fromCop: number | null;
-    readonly summary: string;
-  }> = [
+  const serviceColumns: readonly EditorialServiceColumn[] = [
     {
-      numeral: "01",
+      key: "brows",
+      eyebrow: "Arquitectura de Mirada & PMU",
       title: "Micropigmentación",
-      path: "/micropigmentacion-de-cejas-zipaquira",
+      description:
+        "Diseño de cejas en técnica sombreado efecto polvo y pelo a pelo, junto con valoración personalizada para Microlips y delineado de párpados.",
       mediaId: "ed-cejas",
-      fromCop: getStartingPrice(
-        browsRoute.officialPriced.filter((s) => !s.isMaintenance)
+      to: "/micropigmentacion-de-cejas-zipaquira",
+      fromPriceCop: getMinimumFixedPrice(
+        browsServices
+          .filter((s) => !s.isMaintenance)
+          .map((s) => s.priceCop),
       ),
-      summary:
-        "Técnicas sombreado efecto polvo y pelo a pelo para cejas, además de valoración personalizada en Microlips y línea de párpados.",
     },
     {
-      numeral: "02",
+      key: "lashes",
+      eyebrow: "Diseño & Extensión Ocular",
       title: "Extensiones de Pestañas",
-      path: "/extensiones-de-pestanas-zipaquira",
+      description:
+        "Aplicación cuidadosa en sets Clásica, Efecto 2D, Efecto 3D y técnicas avanzadas sujetas a valoración para realzar la expresión con ligereza.",
       mediaId: "ed-pestanas",
-      fromCop: getStartingPrice(
-        lashesRoute.officialPriced.filter((s) => !s.isMaintenance)
+      to: "/extensiones-de-pestanas-zipaquira",
+      fromPriceCop: getMinimumFixedPrice(
+        lashesServices
+          .filter((s) => !s.isMaintenance)
+          .map((s) => s.priceCop),
       ),
-      summary:
-        "Sets pelo a pelo Clásica, Efecto 2D, Efecto 3D y técnicas avanzadas por valoración para realzar tu mirada con ligereza.",
     },
     {
-      numeral: "03",
-      title: "Depilación Facial y Henna",
-      path: "/depilacion-facial-zipaquira",
+      key: "facial_wax",
+      eyebrow: "Armonía & Perfilado",
+      title: "Depilación Facial",
+      description:
+        "Depilación de cejas con toma de medidas, diseño con sombreado temporal en henna y perfilado delicado de zonas faciales.",
       mediaId: "ed-depilacion",
-      fromCop: getStartingPrice(waxRoute.officialPriced),
-      summary:
-        "Depilación de cejas con medidas, diseño con sombreado temporal en henna y perfilado suave de frente, bozo y patillas.",
+      to: "/depilacion-facial-zipaquira",
+      fromPriceCop: getMinimumFixedPrice(
+        facialWaxServices
+          .filter((s) => !s.isMaintenance)
+          .map((s) => s.priceCop),
+      ),
     },
   ];
 
-  const heroWa = buildWhatsAppLink(
-    "Hola Studio Leidy Sáenz, deseo orientación para agendar una cita en Zipaquirá."
+  const heroWhatsApp = buildWhatsAppLink(
+    "Hola Studio Leidy Sáenz, deseo recibir orientación personalizada y agendar una cita en Zipaquirá.",
   );
-  const forMenWa = buildWhatsAppLink(
-    "Hola Studio Leidy Sáenz, deseo solicitar una valoración privada para la línea For Men."
+  const visitWhatsApp = buildWhatsAppLink(
+    "Hola Studio Leidy Sáenz, deseo agendar una visita en el Studio en Zipaquirá.",
   );
-  const visitWa = buildWhatsAppLink(
-    "Hola Studio Leidy Sáenz, deseo agendar una cita en el Studio (Calle 3 #15-69, Zipaquirá)."
+  const forMenWhatsApp = buildWhatsAppLink(
+    "Hola Studio Leidy Sáenz, deseo solicitar una valoración privada para la línea For Men en Zipaquirá.",
   );
 
   return (
-    <div>
-      {/* SECCIÓN 1 — HERO EDITORIAL */}
-      <section className="bg-travertine-bright pb-20 pt-10 sm:pb-24 sm:pt-14 lg:pb-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-7">
-              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-gold-accessible">
-                {studio.brandName} · Zipaquirá
-              </p>
+    <div className="bg-travertine text-obsidian-ink">
+      {/* Sección 1 — Split Hero 45/55 Full-Bleed */}
+      <section className="w-full overflow-hidden bg-for-men-surface text-[#F3EFE8]">
+        <div className="grid w-full grid-cols-1 lg:h-[clamp(560px,calc(100svh-132px),680px)] lg:grid-cols-[45%_55%] lg:overflow-hidden">
+          {/* Columna Derecha (55% Desktop, primera en móvil) */}
+          <div className="order-first relative h-[50svh] min-h-[380px] w-full overflow-hidden lg:order-last lg:h-full lg:min-h-0">
+            <BeforeAfterReveal
+              beforeMediaId="ed-hero-mujer-antes"
+              afterMediaId="ed-hero-mujer-despues"
+              beforeLabel="Natural"
+              afterLabel="Studio"
+              priority
+              className="h-full w-full"
+            />
+          </div>
 
-              <h1 className="mt-5 font-display text-[clamp(2.75rem,6.5vw,5.75rem)] font-light leading-[1.02] tracking-[-0.015em] text-obsidian-ink">
-                Belleza que resalta tu{" "}
-                <em className="font-light italic">esencia</em>
-              </h1>
+          {/* Columna Izquierda (45% Desktop) */}
+          <div className="flex min-h-0 flex-col justify-center px-6 py-10 sm:px-10 lg:pr-12 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-gold-accent">
+              {studio.brandName} · Zipaquirá
+            </p>
 
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-graphite">
-                Especialistas en micropigmentación, extensiones de pestañas, diseño de cejas con medidas y línea masculina For Men en un espacio sereno y dedicado.
-              </p>
+            <h1 className="mt-4 font-display text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.03] font-light text-[#FAF7F2]">
+              Belleza que resalta tu{" "}
+              <em className="font-light italic">esencia</em>
+            </h1>
 
-              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <a
-                  href={heroWa.href}
-                  target={heroWa.target}
-                  rel={heroWa.rel}
-                  className="inline-flex items-center gap-2.5 bg-obsidian-ink px-7 py-4 text-sm font-medium tracking-wide text-travertine-bright transition-colors hover:bg-graphite"
-                >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  <span>Agendar cita</span>
-                </a>
+            <p className="mt-5 max-w-md font-sans text-base leading-relaxed text-[#D8D1C7]">
+              Micropigmentación de cejas, labios (Microlips) y párpados,
+              extensiones de pestañas y diseño facial en Zipaquirá.
+            </p>
 
-                <a
-                  href="#servicios"
-                  className="group inline-flex items-center gap-2 py-2 text-base text-obsidian-ink transition-colors hover:text-gold-accessible"
-                >
-                  <span>Explorar servicios</span>
-                  <ArrowRight
-                    size={17}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:translate-x-1"
-                  />
-                </a>
-              </div>
+            <div className="mt-8 flex flex-wrap items-center gap-5">
+              <a
+                href={heroWhatsApp.href}
+                target={heroWhatsApp.target}
+                rel={heroWhatsApp.rel}
+                className="inline-flex min-h-12 items-center gap-2.5 bg-travertine-bright px-6 py-3 font-sans text-xs font-medium uppercase tracking-[0.16em] text-for-men-surface transition-colors duration-200 hover:bg-gold-accent hover:text-obsidian-ink"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                <span>Agendar cita</span>
+              </a>
+
+              <a
+                href="#servicios"
+                className="inline-flex min-h-12 items-center gap-2 font-sans text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors duration-200 hover:text-gold-accent"
+              >
+                <span>Explorar servicios</span>
+                <ArrowRight size={15} strokeWidth={1.5} />
+              </a>
             </div>
 
-            <div className="lg:col-span-5">
-              <GovernedImage
-                mediaId="ed-depilacion-2"
-                aspectClass="aspect-[4/5]"
-                shape="arch"
-                priority
-                hideCaption
-              />
-            </div>
+            <p className="mt-8 font-sans text-[11px] text-[#BEB6AA]">
+              Visual editorial de referencia · No corresponde a un resultado
+              clínico real.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* SECCIÓN 2 — TRÍPTICO EDITORIAL DE SERVICIOS (#servicios) */}
+      {/* Sección 2 — Tríptico Editorial de Servicios */}
       <section
         id="servicios"
-        aria-labelledby="home-servicios-heading"
-        className="border-t border-gold-accent/25 bg-travertine py-20 sm:py-24 lg:py-28"
+        className="scroll-mt-20 bg-travertine py-20 sm:py-24"
       >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="mx-auto max-w-7xl px-6 xl:px-8">
+          <div className="flex flex-col gap-4 border-b border-gold-accent/25 pb-8 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-gold-accessible">
-                Carta del Studio
+              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-gold-accessible">
+                Especialidades del Studio
               </p>
-              <h2
-                id="home-servicios-heading"
-                className="mt-3 font-display text-4xl font-light text-obsidian-ink sm:text-5xl"
-              >
-                Especialidades de mirada y rostro
+              <h2 className="mt-2 font-display text-3xl font-light tracking-wide text-obsidian-ink sm:text-4xl">
+                Arquitectura Facial &amp; Mirada
               </h2>
             </div>
-            <p className="max-w-md text-base leading-relaxed text-graphite">
-              Procedimientos trabajados sobre proporciones individuales para lograr resultados sutiles y armónicos.
+            <p className="max-w-md font-sans text-sm leading-relaxed text-graphite">
+              Procedimientos ejecutados bajo diagnóstico facial previo y
+              tarifas transparentes en Zipaquirá.
             </p>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-3 lg:gap-x-12">
-            {serviceTriptych.map((card, index) => (
+          <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8 lg:gap-10">
+            {serviceColumns.map((column) => (
               <article
-                key={card.path}
-                className={`group flex flex-col ${index === 1 ? "md:mt-12" : ""}`}
+                key={column.key}
+                className="group flex flex-col justify-between"
               >
-                <Link to={card.path} className="block">
-                  <GovernedImage
-                    mediaId={card.mediaId}
-                    aspectClass="aspect-[4/5]"
-                    hideCaption
-                    zoomOnHover
-                  />
-                </Link>
+                <div>
+                  <Link
+                    to={column.to}
+                    className="block overflow-hidden bg-sand"
+                    aria-label={column.title}
+                  >
+                    <GovernedImage
+                      mediaId={column.mediaId}
+                      aspectClass="aspect-[4/5]"
+                      hideCaption
+                      imgClassName="transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                  </Link>
 
-                <div className="mt-6 flex flex-1 flex-col">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <span className="font-display text-base italic text-gold-accessible">
-                      {card.numeral}
-                    </span>
-                    {typeof card.fromCop === "number" && (
-                      <span className="text-xs uppercase tracking-[0.16em] text-graphite tabular-nums">
-                        Desde {formatCop(card.fromCop)}
-                      </span>
-                    )}
-                  </div>
+                  <p className="mt-5 font-sans text-[10px] font-medium uppercase tracking-[0.18em] text-gold-accessible">
+                    {column.eyebrow}
+                  </p>
 
-                  <h3 className="mt-2 font-display text-2xl font-normal text-obsidian-ink sm:text-3xl">
+                  <h3 className="mt-1.5 font-display text-2xl font-light text-obsidian-ink">
                     <Link
-                      to={card.path}
+                      to={column.to}
                       className="transition-colors hover:text-gold-accessible"
                     >
-                      {card.title}
+                      {column.title}
                     </Link>
                   </h3>
 
-                  <p className="mt-3 flex-1 text-base leading-relaxed text-graphite">
-                    {card.summary}
+                  <p className="mt-2.5 font-sans text-sm leading-relaxed text-graphite">
+                    {column.description}
                   </p>
+                </div>
 
-                  <div className="mt-5 pt-1">
-                    <Link
-                      to={card.path}
-                      className="inline-flex items-center gap-2 text-sm font-medium tracking-wide text-obsidian-ink transition-colors hover:text-gold-accessible"
-                    >
-                      <span>Ver procedimientos y tarifas</span>
-                      <ArrowRight
-                        size={16}
-                        strokeWidth={1.5}
-                        aria-hidden="true"
-                        className="transition-transform duration-200 group-hover:translate-x-1"
-                      />
-                    </Link>
-                  </div>
+                <div className="mt-6 flex items-center justify-between border-t border-gold-accent/25 pt-4">
+                  {column.fromPriceCop !== null ? (
+                    <span className="font-sans text-xs text-graphite">
+                      Desde{" "}
+                      <strong className="font-medium text-obsidian-ink">
+                        {formatCop(column.fromPriceCop)}
+                      </strong>
+                    </span>
+                  ) : (
+                    <span className="font-sans text-xs text-graphite">
+                      Sujeto a valoración
+                    </span>
+                  )}
+
+                  <Link
+                    to={column.to}
+                    className="inline-flex items-center gap-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.15em] text-obsidian-ink transition-colors hover:text-gold-accessible"
+                  >
+                    <span>Ver tarifas</span>
+                    <ArrowRight size={14} strokeWidth={1.6} />
+                  </Link>
                 </div>
               </article>
             ))}
           </div>
 
-          <p className="mt-14 border-t border-gold-accent/25 pt-5 text-xs leading-relaxed text-graphite">
-            Imágenes editoriales de referencia. No corresponden a resultados clínicos del Studio.
+          <p className="mt-10 font-sans text-[11px] text-graphite/80">
+            Imágenes editoriales de referencia estética · {studio.priceValidityLabel}.
           </p>
         </div>
       </section>
 
-      {/* SECCIÓN 3 — ¿POR QUÉ ELEGIR STUDIO LEIDY SÁENZ? (Plano Arena #EFE7DA) */}
-      <section
-        aria-labelledby="home-pilares-heading"
-        className="bg-sand py-20 sm:py-24 lg:py-28"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      {/* Sección 3 — El Atelier · ¿Por qué elegir Studio Leidy Sáenz? */}
+      <section id="espacio" className="scroll-mt-20 bg-sand py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-6 xl:px-8">
+          {/* Parte Superior: Retrato Real + 4 Pilares Verificados */}
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <GovernedImage
@@ -264,38 +292,34 @@ export function HomePage() {
                 aspectClass="aspect-[3/4]"
                 objectPosition="object-[50%_20%]"
               />
-              <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.2em] text-gold-accessible">
-                Leidy Sáenz · Zipaquirá
-              </p>
             </div>
 
             <div className="lg:col-span-7">
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-gold-accessible">
-                Nuestra Esencia
+              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-gold-accessible">
+                El Atelier · Zipaquirá
               </p>
-              <h2
-                id="home-pilares-heading"
-                className="mt-3 font-display text-4xl font-light text-obsidian-ink sm:text-5xl"
-              >
+              <h2 className="mt-2 font-display text-3xl font-light tracking-wide text-obsidian-ink sm:text-4xl">
                 ¿Por qué elegir Studio Leidy Sáenz?
               </h2>
+              <p className="mt-4 max-w-2xl font-sans text-sm leading-relaxed text-graphite sm:text-base">
+                Criterio técnico en arquitectura facial unido a una atención
+                serena, transparente y cercana en cada etapa de tu visita.
+              </p>
 
-              <div className="mt-10 divide-y divide-gold-accent/30 border-y border-gold-accent/30">
-                {VERIFIED_PILLARS.map((pillar) => (
+              <div className="mt-8 divide-y divide-gold-accent/30 border-y border-gold-accent/30">
+                {ATELIER_PILLARS.map((pillar) => (
                   <div
-                    key={pillar.numeral}
-                    className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-12 sm:gap-6 sm:py-7"
+                    key={pillar.number}
+                    className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-[3.5rem_1fr] sm:gap-4"
                   >
-                    <div className="sm:col-span-2">
-                      <span className="font-display text-3xl font-light italic text-gold-accessible sm:text-4xl">
-                        {pillar.numeral}
-                      </span>
-                    </div>
-                    <div className="sm:col-span-10">
-                      <h3 className="font-display text-2xl font-normal text-obsidian-ink">
+                    <span className="font-display text-lg text-gold-accessible">
+                      {pillar.number}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-xl font-normal text-obsidian-ink">
                         {pillar.title}
                       </h3>
-                      <p className="mt-2 text-base leading-relaxed text-graphite">
+                      <p className="mt-1 font-sans text-sm leading-relaxed text-graphite">
                         {pillar.description}
                       </p>
                     </div>
@@ -304,65 +328,146 @@ export function HomePage() {
               </div>
             </div>
           </div>
+
+          {/* Parte Inferior: Par Asimétrico de Fachadas Reales + Ubicación y Horarios */}
+          <div className="mt-16 border-t border-gold-accent/30 pt-16">
+            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+              <div className="grid grid-cols-2 items-start gap-4 sm:gap-6 lg:col-span-7">
+                <div>
+                  <GovernedImage
+                    mediaId="studio-fachada-1"
+                    aspectClass="aspect-[3/4]"
+                  />
+                </div>
+                <div className="mt-8 sm:mt-12">
+                  <GovernedImage
+                    mediaId="studio-fachada-2"
+                    aspectClass="aspect-[3/4]"
+                  />
+                </div>
+              </div>
+
+              <div className="lg:col-span-5">
+                <p className="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-gold-accessible">
+                  Ubicación &amp; Agenda
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-light tracking-wide text-obsidian-ink sm:text-3xl">
+                  Visítanos en Zipaquirá
+                </h3>
+
+                <dl className="mt-8 space-y-6 border-t border-gold-accent/30 pt-6">
+                  <div className="flex items-start gap-3.5">
+                    <MapPin
+                      size={18}
+                      strokeWidth={1.5}
+                      className="mt-0.5 shrink-0 text-gold-accessible"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <dt className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-obsidian-ink">
+                        Dirección
+                      </dt>
+                      <dd className="mt-1 font-sans text-sm leading-relaxed text-graphite">
+                        {studio.address}
+                      </dd>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <Clock
+                      size={18}
+                      strokeWidth={1.5}
+                      className="mt-0.5 shrink-0 text-gold-accessible"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <dt className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-obsidian-ink">
+                        Horario de atención
+                      </dt>
+                      <dd className="mt-1 space-y-1 font-sans text-sm text-graphite">
+                        {studio.hours.map((item) => (
+                          <p key={item.days}>
+                            <span className="font-medium text-obsidian-ink">
+                              {item.days}:
+                            </span>{" "}
+                            {item.hours}
+                          </p>
+                        ))}
+                      </dd>
+                    </div>
+                  </div>
+                </dl>
+
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <a
+                    href={visitWhatsApp.href}
+                    target={visitWhatsApp.target}
+                    rel={visitWhatsApp.rel}
+                    className="inline-flex min-h-12 items-center gap-2.5 bg-obsidian-ink px-6 py-3 font-sans text-xs font-medium uppercase tracking-[0.16em] text-travertine transition-colors hover:bg-for-men-surface"
+                  >
+                    <WhatsAppIcon className="h-4 w-4 text-gold-accent" />
+                    <span>Agendar visita</span>
+                  </a>
+
+                  <a
+                    href={studio.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-12 items-center gap-1.5 border border-obsidian-ink/25 px-5 py-3 font-sans text-xs font-medium uppercase tracking-[0.15em] text-obsidian-ink transition-colors hover:border-gold-accent hover:text-gold-accessible"
+                  >
+                    <span>{studio.instagramHandle}</span>
+                    <ArrowUpRight size={15} strokeWidth={1.5} />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* PUENTE TONAL SUAVE (#EFE7DA -> #141413) */}
-      <div
-        aria-hidden="true"
-        className="h-16 w-full bg-gradient-to-b from-sand via-[#7A736A]/40 to-for-men-surface sm:h-24"
-      />
-
-      {/* SECCIÓN 4 — TRANSICIÓN EDITORIAL FOR MEN */}
-      <section
-        aria-labelledby="home-formen-heading"
-        className="bg-for-men-surface py-20 text-travertine-bright sm:py-24 lg:py-28"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      {/* Sección 4 — Banda Editorial For Men */}
+      <section className="bg-for-men-surface py-20 text-travertine sm:py-24">
+        <div className="mx-auto max-w-7xl px-6 xl:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-7">
-              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-gold-accent">
-                Línea Masculina Especializada
-              </p>
-              <h2
-                id="home-formen-heading"
-                className="mt-4 font-display text-4xl font-light text-travertine-bright sm:text-5xl lg:text-6xl"
-              >
-                For Men: micropigmentación capilar, densidad de barba y cejas
-              </h2>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-travertine/75">
-                Sesiones independientes de micropigmentación capilar masculina y diseño natural en cejas y barba, atendidas con privacidad y criterio técnico.
+            <div className="lg:col-span-6">
+              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-gold-accent">
+                FOR MEN · LÍNEA ESPECIALIZADA MASCULINA
               </p>
 
-              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <h2 className="mt-3 font-display text-3xl font-light tracking-wide text-travertine sm:text-4xl">
+                Definición capilar, barba y cejas con acabado natural
+              </h2>
+
+              <p className="mt-4 max-w-xl font-sans text-sm leading-relaxed text-travertine/80 sm:text-base">
+                Protocolos discretos de micropigmentación capilar por sesiones
+                independientes, densidad visual de barba y diseño masculino de
+                cejas pelo a pelo en Zipaquirá.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   to="/for-men"
-                  className="group inline-flex items-center gap-2 bg-travertine-bright px-6 py-3.5 text-sm font-medium tracking-wide text-for-men-surface transition-colors hover:bg-sand"
+                  className="inline-flex min-h-12 items-center gap-2 bg-travertine-bright px-6 py-3 font-sans text-xs font-medium uppercase tracking-[0.16em] text-for-men-surface transition-colors hover:bg-gold-accent hover:text-obsidian-ink"
                 >
                   <span>Explorar For Men</span>
-                  <ArrowRight
-                    size={16}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:translate-x-1"
-                  />
+                  <ArrowRight size={15} strokeWidth={1.6} />
                 </Link>
 
                 <a
-                  href={forMenWa.href}
-                  target={forMenWa.target}
-                  rel={forMenWa.rel}
-                  className="inline-flex items-center gap-2 py-2 text-base text-travertine-bright transition-colors hover:text-gold-accent"
+                  href={forMenWhatsApp.href}
+                  target={forMenWhatsApp.target}
+                  rel={forMenWhatsApp.rel}
+                  className="inline-flex min-h-12 items-center gap-2.5 border border-gold-accent/45 px-6 py-3 font-sans text-xs font-medium uppercase tracking-[0.16em] text-travertine transition-colors hover:border-gold-accent hover:text-gold-accent"
                 >
-                  <WhatsAppIcon className="h-4 w-4" />
+                  <WhatsAppIcon className="h-4 w-4 text-gold-accent" />
                   <span>Solicitar valoración privada</span>
                 </a>
               </div>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-6">
               <GovernedImage
-                mediaId="ed-formen-hero"
+                mediaId="ed-formen-split"
                 aspectClass="aspect-[4/5]"
                 tone="dark"
               />
@@ -371,156 +476,71 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* BANDA DEDICADA A BOUTIQUE */}
-      <section
-        aria-labelledby="home-boutique-heading"
-        className="border-b border-gold-accent/30 bg-sand/55 py-14 sm:py-16"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-12">
-            <div className="md:col-span-3 lg:col-span-2">
+      {/* Sección 5A — Banda Delgada Boutique */}
+      <section className="bg-travertine py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-6 xl:px-8">
+          <div className="grid grid-cols-1 items-center gap-8 border-y border-gold-accent/25 py-10 md:grid-cols-12 md:gap-12">
+            <div className="md:col-span-4 lg:col-span-3">
               <GovernedImage
                 mediaId="ed-btq-serum-cejas"
-                aspectClass="aspect-square"
+                aspectClass="aspect-[4/3]"
                 hideCaption
               />
             </div>
 
-            <div className="md:col-span-6 lg:col-span-7">
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-gold-accessible">
-                Cuidado en Casa · Selección de Referencia
+            <div className="md:col-span-8 lg:col-span-9">
+              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-gold-accessible">
+                Boutique del Studio
               </p>
-              <h2
-                id="home-boutique-heading"
-                className="mt-2 font-display text-3xl font-light text-obsidian-ink sm:text-4xl"
-              >
-                Boutique Studio Leidy Sáenz
+              <h2 className="mt-2 font-display text-2xl font-light tracking-wide text-obsidian-ink sm:text-3xl">
+                Cuidado diario y mantenimiento en casa
               </h2>
-              <p className="mt-2 max-w-2xl text-base leading-relaxed text-graphite">
-                Explora nuestra vitrina de cuidado diario para pestañas, descanso nocturno y rutina posterior a micropigmentación.
+              <p className="mt-2.5 max-w-2xl font-sans text-sm leading-relaxed text-graphite">
+                Conoce nuestra selección de referencia en espuma limpiadora,
+                sérum cosmético, bálsamo post-PMU y accesorios de descanso para
+                acompañar tus resultados.
               </p>
-            </div>
 
-            <div className="md:col-span-3 md:text-right">
-              <Link
-                to="/boutique"
-                className="group inline-flex items-center gap-2 border-b border-obsidian-ink/45 pb-1 text-base font-medium text-obsidian-ink transition-colors hover:border-gold-accessible hover:text-gold-accessible"
-              >
-                <span>Ir a Boutique</span>
-                <ArrowRight
-                  size={17}
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:translate-x-1"
-                />
-              </Link>
+              <div className="mt-6">
+                <Link
+                  to="/boutique"
+                  className="inline-flex items-center gap-2 font-sans text-xs font-medium uppercase tracking-[0.16em] text-obsidian-ink transition-colors hover:text-gold-accessible"
+                >
+                  <span>Explorar catálogo Boutique</span>
+                  <ArrowRight size={15} strokeWidth={1.6} />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECCIÓN 5 — NUESTRO ESPACIO EN ZIPAQUIRÁ */}
-      <section
-        id="espacio"
-        aria-labelledby="home-espacio-heading"
-        className="bg-travertine-bright py-20 sm:py-24 lg:py-28"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="grid grid-cols-2 gap-5 sm:gap-8 lg:col-span-7">
-              <div>
-                <GovernedImage
-                  mediaId="studio-fachada-1"
-                  aspectClass="aspect-[3/4]"
-                />
-              </div>
-              <div className="mt-10 sm:mt-16">
-                <GovernedImage
-                  mediaId="studio-fachada-2"
-                  aspectClass="aspect-[3/4]"
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 lg:pt-4">
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-gold-accessible">
-                Visítanos en Zipaquirá
-              </p>
-              <h2
-                id="home-espacio-heading"
-                className="mt-3 font-display text-4xl font-light text-obsidian-ink sm:text-5xl"
-              >
-                Nuestro espacio en Zipaquirá
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-graphite">
-                Te esperamos en nuestro estudio con atención personalizada y cita programada para brindarte una experiencia cómoda desde tu llegada.
-              </p>
-
-              <dl className="mt-8 divide-y divide-gold-accent/30 border-y border-gold-accent/30">
-                <div className="flex items-start gap-4 py-5">
-                  <MapPin
-                    size={18}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                    className="mt-1 shrink-0 text-gold-accessible"
-                  />
-                  <div>
-                    <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-gold-accessible">
-                      Dirección
-                    </dt>
-                    <dd className="mt-1 text-base text-obsidian-ink">
-                      {studio.address}
-                    </dd>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4 py-5">
-                  <Clock
-                    size={18}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                    className="mt-1 shrink-0 text-gold-accessible"
-                  />
-                  <div>
-                    <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-gold-accessible">
-                      Horarios de Atención
-                    </dt>
-                    {studio.hours.map((slot) => (
-                      <dd
-                        key={slot.days}
-                        className="mt-1 text-base text-obsidian-ink"
-                      >
-                        <span className="font-medium">{slot.days}:</span>{" "}
-                        <span className="text-graphite">{slot.hours}</span>
-                      </dd>
-                    ))}
-                  </div>
-                </div>
-              </dl>
-
-              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <a
-                  href={visitWa.href}
-                  target={visitWa.target}
-                  rel={visitWa.rel}
-                  className="inline-flex items-center gap-2.5 bg-obsidian-ink px-6 py-3.5 text-sm font-medium tracking-wide text-travertine-bright transition-colors hover:bg-graphite"
-                >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  <span>Agendar visita</span>
-                </a>
-
-                <a
-                  href={studio.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-base text-obsidian-ink transition-colors hover:text-gold-accessible"
-                >
-                  <span>{studio.instagramHandle}</span>
-                  <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
-                </a>
-              </div>
-            </div>
+      {/* Sección 5B — Bloque Sobrio de Experiencias en Google */}
+      <section className="border-t border-gold-accent/25 bg-travertine-bright py-16">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 md:flex-row md:items-center xl:px-8">
+          <div>
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-gold-accessible">
+              Opiniones Verificadas
+            </p>
+            <h2 className="mt-2 font-display text-2xl font-light tracking-wide text-obsidian-ink sm:text-3xl">
+              Experiencias en Google
+            </h2>
+            <p className="mt-2 max-w-xl font-sans text-sm leading-relaxed text-graphite">
+              Conoce las opiniones reales de quienes nos han visitado en
+              Zipaquirá o comparte tu experiencia directamente en nuestro perfil
+              de Google.
+            </p>
           </div>
+
+          <a
+            href={GOOGLE_EXPERIENCES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 shrink-0 items-center gap-2 border border-obsidian-ink/25 px-6 py-3 font-sans text-xs font-medium uppercase tracking-[0.16em] text-obsidian-ink transition-colors hover:border-gold-accent hover:text-gold-accessible"
+          >
+            <span>Ver o compartir experiencia en Google</span>
+            <ArrowUpRight size={15} strokeWidth={1.6} />
+          </a>
         </div>
       </section>
     </div>

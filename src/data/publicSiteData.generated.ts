@@ -189,6 +189,27 @@ export const PUBLIC_SITE_DATA: PublicSiteData = {
       "alt": "Referencia editorial de sérum cosmético de aplicación diaria para cejas y pestañas",
       "assetOrigin": "editorial_licensed",
       "representsRealStudio": false
+    },
+    {
+      "id": "ed-hero-mujer-antes",
+      "src": "/assets/editorial/hero-mujer-antes.webp",
+      "alt": "Referencia editorial de rostro femenino al natural previo a diseño de mirada y micropigmentación",
+      "assetOrigin": "editorial_licensed",
+      "representsRealStudio": false
+    },
+    {
+      "id": "ed-hero-mujer-despues",
+      "src": "/assets/editorial/hero-mujer-despues.webp",
+      "alt": "Referencia editorial de armonización sutil en cejas, pestañas y labios estilo Studio",
+      "assetOrigin": "editorial_licensed",
+      "representsRealStudio": false
+    },
+    {
+      "id": "ed-formen-split",
+      "src": "/assets/editorial/formen-split.webp",
+      "alt": "Referencia editorial masculina de micropigmentación capilar y definición de barba y cejas",
+      "assetOrigin": "editorial_licensed",
+      "representsRealStudio": false
     }
   ],
   "services": [
@@ -652,5 +673,6 @@ export const PUBLIC_SITE_DATA: PublicSiteData = {
         "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo consultar por el Sérum para Cejas y Pestañas."
       }
     ]
-  }
+  },
+  "galleryItems": []
 };

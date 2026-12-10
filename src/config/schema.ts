@@ -29,6 +29,8 @@ export const ServiceCategorySchema = z.enum([
   "for_men",
 ]);
 
+export const CategoryKeySchema = ServiceCategorySchema;
+
 export const LifecycleStatusSchema = z.enum(["published", "draft"]);
 export const PricingModelSchema = z.enum(["fixed", "consult"]);
 export const DisplayGroupSchema = z.enum(["official_priced", "consult_only"]);
@@ -42,6 +44,29 @@ export const AssetOriginSchema = z.enum([
   "editorial_licensed",
   "client_authorized",
 ]);
+
+export const GalleryMediaTypeSchema = z.enum(["image", "video"]);
+
+export const GalleryStageSchema = z.enum([
+  "before",
+  "after",
+  "before_after",
+  "healed",
+  "process",
+  "editorial",
+]);
+
+export const GalleryItemSchema = z.object({
+  id: z.string().min(1),
+  mediaType: GalleryMediaTypeSchema,
+  src: z.string().min(1),
+  alt: z.string().min(1),
+  stage: GalleryStageSchema,
+  serviceIds: z.array(z.string()),
+  categoryKeys: z.array(CategoryKeySchema),
+  consentVerified: z.boolean(),
+  status: LifecycleStatusSchema,
+});
 
 export const StudioHoursItemSchema = z.object({
   days: z.string().min(1),
@@ -81,7 +106,10 @@ export const MediaAssetSchema = z
     representsRealStudio: z.boolean(),
   })
   .superRefine((asset, ctx) => {
-    if (asset.assetOrigin === "editorial_licensed" && asset.representsRealStudio) {
+    if (
+      asset.assetOrigin === "editorial_licensed" &&
+      asset.representsRealStudio
+    ) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ["representsRealStudio"],
@@ -154,6 +182,18 @@ export const ServiceItemSchema = z
           message: `Consult service "${svc.id}" requires displayGroup "consult_only".`,
         });
       }
+    }
+
+    // Governance lock: Microlips price discrepancy (COP $300k vs $350k) must never publish a fixed price without sign-off
+    if (
+      svc.id === "pmu-microlips" &&
+      (svc.pricingModel !== "consult" || svc.priceCop !== null)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["priceCop"],
+        message: `"pmu-microlips" must remain pricingModel: "consult" and priceCop: null until price discrepancy is resolved.`,
+      });
     }
 
     if (svc.status === "draft" && svc.isActive) {
@@ -247,6 +287,7 @@ export const SiteConfigSchema = z
     mediaRegistry: z.array(MediaAssetSchema).min(1),
     services: z.array(ServiceItemSchema).length(27),
     boutique: BoutiqueSectionSchema,
+    galleryItems: z.array(GalleryItemSchema).default([]),
   })
   .superRefine((cfg, ctx) => {
     const seenPaths = new Set<string>();
@@ -262,7 +303,7 @@ export const SiteConfigSchema = z
     }
 
     const hasSegundaSesion = cfg.services.some(
-      (s) => s.id === "fm-capilar-segunda-sesion"
+      (s) => s.id === "fm-capilar-segunda-sesion",
     );
     if (!hasSegundaSesion) {
       ctx.addIssue({
@@ -281,8 +322,8 @@ export const PublicSiteDataSchema = z.object({
   services: z.array(
     ServiceItemSchema.refine(
       (s) => s.status === "published" && s.isActive === true,
-      { message: "Inactive or draft service leaked into PublicSiteData." }
-    )
+      { message: "Inactive or draft service leaked into PublicSiteData." },
+    ),
   ),
   boutique: z.object({
     routePath: z.literal("/boutique"),
@@ -291,20 +332,38 @@ export const PublicSiteDataSchema = z.object({
     products: z.array(
       BoutiqueItemSchema.refine(
         (p) => p.status === "published" && p.isActive === true,
-        { message: "Inactive or draft boutique item leaked into PublicSiteData." }
-      )
+        {
+          message:
+            "Inactive or draft boutique item leaked into PublicSiteData.",
+        },
+      ),
     ),
   }),
+  galleryItems: z.array(
+    GalleryItemSchema.refine(
+      (g) => g.status === "published" && g.consentVerified === true,
+      {
+        message:
+          "Draft or unconsented gallery item leaked into PublicSiteData.",
+      },
+    ),
+  ),
 });
 
 export type PublicRoutePath = z.infer<typeof PublicRoutePathSchema>;
 export type RouteKey = z.infer<typeof RouteKeySchema>;
 export type ServiceCategory = z.infer<typeof ServiceCategorySchema>;
+export type CategoryKey = z.infer<typeof CategoryKeySchema>;
 export type LifecycleStatus = z.infer<typeof LifecycleStatusSchema>;
 export type PricingModel = z.infer<typeof PricingModelSchema>;
 export type DisplayGroup = z.infer<typeof DisplayGroupSchema>;
-export type BoutiqueCommercialStatus = z.infer<typeof BoutiqueCommercialStatusSchema>;
+export type BoutiqueCommercialStatus = z.infer<
+  typeof BoutiqueCommercialStatusSchema
+>;
 export type AssetOrigin = z.infer<typeof AssetOriginSchema>;
+export type GalleryMediaType = z.infer<typeof GalleryMediaTypeSchema>;
+export type GalleryStage = z.infer<typeof GalleryStageSchema>;
+export type GalleryItem = z.infer<typeof GalleryItemSchema>;
 export type StudioInfo = z.infer<typeof StudioInfoSchema>;
 export type RouteItem = z.infer<typeof RouteItemSchema>;
 export type MediaAsset = z.infer<typeof MediaAssetSchema>;

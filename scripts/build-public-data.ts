@@ -36,6 +36,10 @@ export function sanitizeSiteConfig(rawJson: unknown): PublicSiteData {
     (p) => p.status === "published" && p.isActive === true
   );
 
+  const publishedGalleryItems = parsed.galleryItems.filter(
+    (g) => g.status === "published" && g.consentVerified === true
+  );
+
   const activeCategoryIds = new Set(publishedProducts.map((p) => p.categoryId));
   const activeCategories = parsed.boutique.categories.filter((c) =>
     activeCategoryIds.has(c.id)
@@ -46,6 +50,7 @@ export function sanitizeSiteConfig(rawJson: unknown): PublicSiteData {
     studio: parsed.studio,
     routes: parsed.routes,
     mediaRegistry: parsed.mediaRegistry,
+    galleryItems: publishedGalleryItems,
     services: publishedServices,
     boutique: {
       routePath: parsed.boutique.routePath,
@@ -88,7 +93,7 @@ export const PUBLIC_SITE_DATA: PublicSiteData = ${JSON.stringify(
   fs.writeFileSync(GENERATED_TS_PATH, fileContents, "utf-8");
 
   console.log(
-    `[OK] Generated src/data/publicSiteData.generated.ts (${publicData.routes.length} routes, ${publicData.services.length} published services, ${publicData.boutique.products.length} boutique items).`
+    `[OK] Generated src/data/publicSiteData.generated.ts (${publicData.routes.length} routes, ${publicData.mediaRegistry.length} media assets, ${publicData.services.length} published services, ${publicData.boutique.products.length} boutique items, ${publicData.galleryItems.length} gallery items).`
   );
 }
 
