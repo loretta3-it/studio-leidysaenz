@@ -150,7 +150,7 @@ export function Header() {
           {!isCompact ? (
             <div className="transition-all duration-200">
               {/* Row 1: Exclusively centered signature logo */}
-              <div className="flex h-[84px] items-center justify-center border-b border-gold-accent/25 bg-travertine-bright px-6">
+              <div className="surface-mineral-light flex h-[84px] items-center justify-center border-b border-gold-accent/25 bg-travertine-bright px-6">
                 <Link
                   to="/"
                   aria-label="Studio Leidy Sáenz — Inicio"
@@ -178,7 +178,7 @@ export function Header() {
                         to={item.to}
                         className={({ isActive }) =>
                           [
-                            "whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.15em] transition-colors duration-200",
+                            "link-editorial-gold whitespace-nowrap py-1 text-[11px] font-medium uppercase tracking-[0.15em] transition-colors duration-200",
                             isActive
                               ? "text-obsidian-ink underline decoration-gold-accent decoration-1 underline-offset-8"
                               : "text-graphite hover:text-obsidian-ink",
@@ -198,7 +198,7 @@ export function Header() {
                       to="/for-men"
                       className={({ isActive }) =>
                         [
-                          "whitespace-nowrap border border-gold-accent/45 bg-for-men-surface px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 hover:text-gold-accent",
+                          "btn-atelier whitespace-nowrap border border-gold-accent/45 bg-for-men-surface px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 hover:text-gold-accent",
                           isActive
                             ? "border-gold-accent text-gold-accent"
                             : "text-travertine",
@@ -213,7 +213,7 @@ export function Header() {
                     href={whatsappLink.href}
                     target={whatsappLink.target}
                     rel={whatsappLink.rel}
-                    className="inline-flex items-center gap-2 whitespace-nowrap border border-obsidian-ink/20 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.15em] text-obsidian-ink transition-colors duration-200 hover:border-gold-accent hover:text-gold-accessible"
+                    className="btn-atelier inline-flex items-center gap-2 whitespace-nowrap border border-obsidian-ink/20 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.15em] text-obsidian-ink transition-colors duration-200 hover:border-gold-accent hover:text-gold-accessible"
                   >
                     <WhatsAppIcon className="h-3.5 w-3.5" />
                     <span>Agendar cita</span>
@@ -223,7 +223,7 @@ export function Header() {
             </div>
           ) : (
             /* Compact Single Fixed Bar when scrollY > 80 */
-            <div className="h-[68px] border-b border-gold-accent/25 bg-travertine-bright/95 backdrop-blur-md transition-all duration-200">
+            <div className="surface-mineral-light h-[68px] border-b border-gold-accent/25 bg-travertine-bright/95 backdrop-blur-md transition-all duration-200">
               <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-6 xl:px-8">
                 <Link
                   to="/"
@@ -248,7 +248,7 @@ export function Header() {
                       to={item.to}
                       className={({ isActive }) =>
                         [
-                          "whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.15em] transition-colors duration-200",
+                          "link-editorial-gold whitespace-nowrap py-1 text-[11px] font-medium uppercase tracking-[0.15em] transition-colors duration-200",
                           isActive
                             ? "text-obsidian-ink underline decoration-gold-accent decoration-1 underline-offset-8"
                             : "text-graphite hover:text-obsidian-ink",
@@ -268,7 +268,7 @@ export function Header() {
                     to="/for-men"
                     className={({ isActive }) =>
                       [
-                        "whitespace-nowrap border border-gold-accent/45 bg-for-men-surface px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 hover:text-gold-accent",
+                        "btn-atelier whitespace-nowrap border border-gold-accent/45 bg-for-men-surface px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 hover:text-gold-accent",
                         isActive
                           ? "border-gold-accent text-gold-accent"
                           : "text-travertine",
@@ -283,7 +283,7 @@ export function Header() {
                   href={whatsappLink.href}
                   target={whatsappLink.target}
                   rel={whatsappLink.rel}
-                  className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap border border-obsidian-ink/20 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.15em] text-obsidian-ink transition-colors duration-200 hover:border-gold-accent hover:text-gold-accessible"
+                  className="btn-atelier inline-flex shrink-0 items-center gap-2 whitespace-nowrap border border-obsidian-ink/20 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.15em] text-obsidian-ink transition-colors duration-200 hover:border-gold-accent hover:text-gold-accessible"
                 >
                   <WhatsAppIcon className="h-3.5 w-3.5" />
                   <span>Agendar cita</span>
@@ -346,7 +346,7 @@ export function Header() {
                   For Men · Línea Especializada Masculina
                 </span>
                 <span className="mt-1 block text-xs text-travertine/75">
-                  Arquitectura facial, diseño de cejas y cuidado clínico para
+                  Arquitectura facial, diseño de cejas y cuidado especializado para
                   hombre.
                 </span>
               </NavLink>

@@ -22,7 +22,41 @@ export const PUBLIC_SITE_DATA: PublicSiteData = {
     "whatsappE164": "+573132953200",
     "instagramHandle": "@studio.leidysaenz",
     "instagramUrl": "https://www.instagram.com/studio.leidysaenz/",
-    "priceValidityLabel": "Tarifas de referencia del Studio · Sujetas a valoración"
+    "priceValidityLabel": "Tarifas de referencia del Studio · Sujetas a valoración",
+    "socialLinks": [
+      {
+        "platform": "instagram",
+        "label": "Instagram",
+        "handle": "@studio.leidysaenz",
+        "url": "https://www.instagram.com/studio.leidysaenz/",
+        "status": "active"
+      },
+      {
+        "platform": "google",
+        "label": "Google",
+        "handle": "Reseñas en Google",
+        "url": "https://share.google/jsjXvzkfnWg4kloGH",
+        "status": "active"
+      },
+      {
+        "platform": "pinterest",
+        "label": "Pinterest",
+        "handle": "Próximamente",
+        "status": "planned"
+      },
+      {
+        "platform": "tiktok",
+        "label": "TikTok",
+        "handle": "Próximamente",
+        "status": "planned"
+      },
+      {
+        "platform": "facebook",
+        "label": "Facebook",
+        "handle": "Próximamente",
+        "status": "planned"
+      }
+    ]
   },
   "routes": [
     {
@@ -179,7 +213,7 @@ export const PUBLIC_SITE_DATA: PublicSiteData = {
     {
       "id": "ed-btq-balsamo-pmu",
       "src": "/assets/editorial/btq-balsamo-pmu.webp",
-      "alt": "Referencia editorial de bálsamo tópico para cuidado diario post-micropigmentación",
+      "alt": "Referencia editorial de bálsamo cosmético para cuidado diario post-micropigmentación",
       "assetOrigin": "editorial_licensed",
       "representsRealStudio": false
     },
@@ -656,7 +690,7 @@ export const PUBLIC_SITE_DATA: PublicSiteData = {
         "status": "published",
         "isActive": true,
         "priceCop": 49000,
-        "description": "Bálsamo tópico de referencia para cuidado domiciliario según indicaciones del Studio.",
+        "description": "Bálsamo cosmético de referencia para el cuidado diario en casa según indicaciones del Studio.",
         "mediaId": "ed-btq-balsamo-pmu",
         "whatsappPrefill": "Hola Studio Leidy Sáenz, deseo consultar por el Bálsamo de Cuidado Diario Post-PMU."
       },
@@ -674,5 +708,159 @@ export const PUBLIC_SITE_DATA: PublicSiteData = {
       }
     ]
   },
-  "galleryItems": []
+  "galleryItems": [
+    {
+      "id": "gal-brows-after-01",
+      "mediaType": "image",
+      "src": "/assets/gallery/sls_01_brows_after_01.webp",
+      "alt": "Resultado de micropigmentación de cejas con técnica sombreado efecto polvo en Studio Leidy Sáenz",
+      "stage": "after",
+      "serviceIds": [
+        "pmu-sombreado-polvo"
+      ],
+      "categoryKeys": [
+        "brows"
+      ],
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "gal-brows-before-01",
+      "mediaType": "image",
+      "src": "/assets/gallery/sls_01_brows_before_01.webp",
+      "alt": "Estado inicial de cejas previo a micropigmentación sombreado efecto polvo en Studio Leidy Sáenz",
+      "stage": "before",
+      "serviceIds": [
+        "pmu-sombreado-polvo"
+      ],
+      "categoryKeys": [
+        "brows"
+      ],
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "gal-brows-ba-02",
+      "mediaType": "image",
+      "src": "/assets/gallery/sls_01_brows_before_after_02.webp",
+      "alt": "Comparativa antes y después de micropigmentación de cejas en Studio Leidy Sáenz",
+      "stage": "before_after",
+      "serviceIds": [
+        "pmu-sombreado-polvo",
+        "pmu-pelo-a-pelo"
+      ],
+      "categoryKeys": [
+        "brows"
+      ],
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "gal-eyeliner-02",
+      "mediaType": "image",
+      "src": "/assets/gallery/sls_02_eyeliner_photo_02.webp",
+      "alt": "Resultado de micropigmentación con delineado de párpados en Studio Leidy Sáenz",
+      "stage": "after",
+      "serviceIds": [
+        "pmu-delineado-parpados"
+      ],
+      "categoryKeys": [
+        "brows"
+      ],
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "gal-lips-after-01",
+      "mediaType": "image",
+      "src": "/assets/gallery/sls_03_lips_after_01.webp",
+      "alt": "Resultado de micropigmentación labial en Studio Leidy Sáenz",
+      "stage": "after",
+      "serviceIds": [
+        "pmu-microlips"
+      ],
+      "categoryKeys": [
+        "brows"
+      ],
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "gal-lashes-ba-02",
+      "mediaType": "image",
+      "src": "/assets/gallery/sls_04_lashes_before_after_02.webp",
+      "alt": "Comparativa antes y después de extensiones de pestañas clásica y efecto 2D en Studio Leidy Sáenz",
+      "stage": "before_after",
+      "serviceIds": [
+        "lash-clasica",
+        "lash-efecto-2d"
+      ],
+      "categoryKeys": [
+        "lashes"
+      ],
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "gal-lashes-set05-after-01",
+      "mediaType": "image",
+      "src": "/assets/gallery/sls_04_lashes_set05_after_01.webp",
+      "alt": "Resultado final de extensiones de pestañas efecto 2D en Studio Leidy Sáenz",
+      "stage": "after",
+      "serviceIds": [
+        "lash-efecto-2d"
+      ],
+      "categoryKeys": [
+        "lashes"
+      ],
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "gal-lashes-set05-before-01",
+      "mediaType": "image",
+      "src": "/assets/gallery/sls_04_lashes_set05_before_01.webp",
+      "alt": "Pestañas naturales previas a aplicación de extensiones efecto 2D en Studio Leidy Sáenz",
+      "stage": "before",
+      "serviceIds": [
+        "lash-efecto-2d"
+      ],
+      "categoryKeys": [
+        "lashes"
+      ],
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "gal-lashes-video-02",
+      "mediaType": "video",
+      "src": "/assets/gallery/sls_04_lashes_video_02.mp4",
+      "alt": "Video de resultado real en extensiones de pestañas efecto 2D y 3D en Studio Leidy Sáenz",
+      "stage": "after",
+      "serviceIds": [
+        "lash-efecto-2d",
+        "lash-efecto-3d"
+      ],
+      "categoryKeys": [
+        "lashes"
+      ],
+      "consentVerified": true,
+      "status": "published"
+    },
+    {
+      "id": "gal-smp-ba-01",
+      "mediaType": "image",
+      "src": "/assets/gallery/sls_05_smp_before_after_01.webp",
+      "alt": "Comparativa antes y después de diseño y micropigmentación capilar masculina en Studio Leidy Sáenz",
+      "stage": "before_after",
+      "serviceIds": [
+        "fm-capilar-diseno"
+      ],
+      "categoryKeys": [
+        "for_men"
+      ],
+      "consentVerified": true,
+      "status": "published"
+    }
+  ]
 };

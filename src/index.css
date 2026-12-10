@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   TOKENS — unchanged. Do not edit.
+   ========================================================================== */
 @theme {
   --color-travertine: #F7F3EC;
   --color-travertine-bright: #FAF7F2;
@@ -15,6 +18,27 @@
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
+/* ==========================================================================
+   INTERNAL CRAFT VARIABLES (not theme tokens → no new utilities generated)
+   ========================================================================== */
+:root {
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Warm obsidian-tinted shadow stack (never neutral gray). */
+  --shadow-atelier-warm:
+    0 1px 1px rgb(22 21 20 / 0.06),
+    0 10px 22px -10px rgb(22 21 20 / 0.28),
+    0 22px 44px -22px rgb(70 48 18 / 0.22);
+
+  /* Mineral grain: 160px tileable fractal noise, ~370 bytes each.
+     Light = dark speckle (for travertine). Dark = light speckle (for obsidian). */
+  --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
 @layer base {
   html {
     font-size: 16px;
@@ -34,8 +58,20 @@
     outline: 2px solid var(--color-obsidian-ink);
     outline-offset: 2px;
   }
+
+  ::selection {
+    background-color: rgb(184 147 82 / 0.28);
+    color: var(--color-obsidian-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
+/* Existing utility — preserved as-is. */
 .bg-hero-luxe {
   background-image: radial-gradient(
     ellipse 90% 80% at 20% 15%,
@@ -43,4 +79,280 @@
     #F7F3EC 52%,
     #EDE3D2 100%
   );
+}
+
+/* ==========================================================================
+   COMPONENTS (inside @layer components so Tailwind utilities can still override)
+   ========================================================================== */
+@layer components {
+
+  /* ---- 1. TACTILE MINERAL GRAIN ----------------------------------------
+     Grain lives on ::before, behind content (z-index:-1 inside an isolated
+     stacking context), never intercepts clicks, and never repaints on scroll.
+     Apply to a section/container. Direct children render above the grain. */
+  .surface-mineral-light,
+  .surface-mineral-dark {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .surface-mineral-light::before,
+  .surface-mineral-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-repeat: repeat;
+    background-size: 160px 160px;
+  }
+
+  .surface-mineral-light::before {
+    background-image: var(--grain-light);
+    opacity: 0.03;
+  }
+
+  .surface-mineral-dark::before {
+    background-image: var(--grain-dark);
+    opacity: 0.035;
+  }
+
+  /* ---- 2. AMBIENT ARCHITECTURAL LIGHTING --------------------------------
+     background-image only: the section keeps its own bg-* color utility.
+     All gold tints ≤ 7% alpha → no impact on text contrast. */
+  .lighting-obsidian-hero {
+    background-image:
+      radial-gradient(ellipse 70% 60% at 16% 18%, rgb(184 147 82 / 0.07) 0%, transparent 62%),
+      radial-gradient(ellipse 90% 70% at 92% 112%, rgb(247 243 236 / 0.035) 0%, transparent 66%);
+  }
+
+  .lighting-for-men {
+    background-image:
+      radial-gradient(ellipse 80% 55% at 50% -8%, rgb(255 244 224 / 0.055) 0%, transparent 64%),
+      radial-gradient(ellipse 60% 50% at 8% 100%, rgb(184 147 82 / 0.05) 0%, transparent 70%);
+  }
+
+  .lighting-travertine-atelier {
+    background-image:
+      radial-gradient(ellipse 65% 70% at 88% 6%, rgb(229 217 197 / 0.55) 0%, transparent 64%),
+      radial-gradient(ellipse 55% 60% at 4% 96%, rgb(255 255 255 / 0.55) 0%, transparent 68%);
+  }
+
+  /* ---- 3a. EDITORIAL GOLD UNDERLINE -------------------------------------
+     Decorative 1px rule (the text itself keeps its own AA-compliant color).
+     Override per context: style="--link-underline: var(--color-gold-accessible)" */
+  .link-editorial-gold {
+    background-image: linear-gradient(var(--link-underline, var(--color-gold-accent)), var(--link-underline, var(--color-gold-accent)));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 520ms var(--ease-luxe);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .link-editorial-gold:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .link-editorial-gold:hover {
+      background-size: 100% 1px;
+    }
+  }
+
+  /* ---- 3b. ATELIER BUTTON -----------------------------------------------
+     Add `border border-transparent` to solid buttons so the hover border
+     tint can transition without shifting layout. */
+  .btn-atelier {
+    transition:
+      transform 420ms var(--ease-luxe),
+      box-shadow 420ms var(--ease-luxe),
+      background-color 300ms var(--ease-luxe),
+      border-color 300ms var(--ease-luxe),
+      color 300ms var(--ease-luxe);
+  }
+
+  .btn-atelier:focus-visible {
+    box-shadow: var(--shadow-atelier-warm);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-atelier:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-atelier-warm);
+      border-color: var(--color-gold-accent);
+    }
+  }
+
+  .btn-atelier:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgb(22 21 20 / 0.18);
+    transition-duration: 120ms;
+  }
+
+  /* ---- 3c. EDITORIAL PHOTO FRAME ----------------------------------------
+     Transform/opacity only → zero layout cost. Do NOT apply to the
+     before/after slider (it owns its own pointer interaction). */
+  .media-atelier-frame {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .media-atelier-frame img,
+  .media-atelier-frame video {
+    transition: transform 1400ms var(--ease-luxe);
+    transform-origin: 50% 50%;
+  }
+
+  .media-atelier-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgb(184 147 82 / 0);
+    transition: box-shadow 600ms var(--ease-luxe);
+  }
+
+  .media-atelier-frame::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      transparent 38%,
+      rgb(255 246 230 / 0.16) 50%,
+      transparent 62%
+    );
+    transform: translateX(-110%);
+    transition: transform 1100ms var(--ease-luxe);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .media-atelier-frame:hover::before {
+      box-shadow: inset 0 0 0 1px rgb(184 147 82 / 0.38);
+    }
+
+    .media-atelier-frame:hover::after {
+      transform: translateX(110%);
+    }
+
+    .media-atelier-frame:hover img,
+    .media-atelier-frame:hover video {
+      transform: scale(1.02);
+    }
+  }
+
+  /* ---- 3d. TYPOGRAPHY DETAILS -------------------------------------------- */
+  .type-display-polish {
+    font-family: var(--font-display);
+    font-kerning: normal;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    font-optical-sizing: auto;
+    letter-spacing: -0.006em;
+    text-wrap: balance;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Prices & figures. (Tailwind already ships `tabular-nums`; this adds
+     lining figures so "$300.000 COP" aligns with the sans body.) */
+  .numeric-editorial {
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+  }
+
+  /* Hairline gold divider with soft fading edges. Use on <hr> or <div>. */
+  .divider-hairline-gold {
+    display: block;
+    height: 1px;
+    border: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(184 147 82 / 0.55) 18%,
+      rgb(184 147 82 / 0.55) 82%,
+      transparent 100%
+    );
+  }
+
+  @media (forced-colors: active) {
+    .divider-hairline-gold {
+      background: CanvasText;
+    }
+  }
+
+  /* ---- 4. RESTRAINED ENTRANCE MOTION ------------------------------------
+     Time-based 600ms reveal on load. `backwards` fill = element returns to its
+     natural styles afterwards (no stuck opacity if CSS fails or is overridden).
+     Stagger with style="--reveal-delay: 120ms".
+     LCP RULE: never put this on the <h1> or the hero image. */
+  .reveal-editorial {
+    animation: reveal-editorial 600ms var(--ease-luxe) var(--reveal-delay, 0ms) backwards;
+  }
+
+  /* Below-the-fold variant: progressive enhancement. Browsers without
+     scroll-driven animations simply show the content (no hidden state). */
+  @supports (animation-timeline: view()) {
+    .reveal-editorial-scroll {
+      animation: reveal-editorial linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+
+/* ==========================================================================
+   UTILITIES
+   ========================================================================== */
+@utility shadow-atelier-warm {
+  box-shadow: var(--shadow-atelier-warm);
+}
+
+/* ==========================================================================
+   KEYFRAMES
+   ========================================================================== */
+@keyframes reveal-editorial {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION — full opt-out
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-editorial,
+  .reveal-editorial-scroll {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .link-editorial-gold,
+  .btn-atelier,
+  .media-atelier-frame img,
+  .media-atelier-frame video,
+  .media-atelier-frame::after {
+    transition-duration: 0.01ms;
+  }
+
+  .btn-atelier:hover,
+  .btn-atelier:active {
+    transform: none;
+  }
+
+  .media-atelier-frame:hover img,
+  .media-atelier-frame:hover video {
+    transform: none;
+  }
+
+  .media-atelier-frame::after {
+    display: none;
+  }
 }

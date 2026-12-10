@@ -132,7 +132,7 @@ export function HomePage() {
   return (
     <div className="bg-travertine text-obsidian-ink">
       {/* Sección 1 — Split Hero 45/55 Full-Bleed */}
-      <section className="w-full overflow-hidden bg-for-men-surface text-[#F3EFE8]">
+      <section className="surface-mineral-dark lighting-obsidian-hero w-full overflow-hidden bg-for-men-surface text-[#F3EFE8]">
         <div className="grid w-full grid-cols-1 lg:h-[clamp(560px,calc(100svh-132px),680px)] lg:grid-cols-[45%_55%] lg:overflow-hidden">
           {/* Columna Derecha (55% Desktop, primera en móvil) */}
           <div className="order-first relative h-[50svh] min-h-[380px] w-full overflow-hidden lg:order-last lg:h-full lg:min-h-0">
@@ -152,7 +152,7 @@ export function HomePage() {
               {studio.brandName} · Zipaquirá
             </p>
 
-            <h1 className="mt-4 font-display text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.03] font-light text-[#FAF7F2]">
+            <h1 className="type-display-polish mt-4 font-display text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.03] font-light text-[#FAF7F2]">
               Belleza que resalta tu{" "}
               <em className="font-light italic">esencia</em>
             </h1>
@@ -167,7 +167,7 @@ export function HomePage() {
                 href={heroWhatsApp.href}
                 target={heroWhatsApp.target}
                 rel={heroWhatsApp.rel}
-                className="inline-flex min-h-12 items-center gap-2.5 bg-travertine-bright px-6 py-3 font-sans text-xs font-medium uppercase tracking-[0.16em] text-for-men-surface transition-colors duration-200 hover:bg-gold-accent hover:text-obsidian-ink"
+                className="btn-atelier shadow-atelier-warm inline-flex min-h-12 items-center gap-2.5 border border-transparent bg-travertine-bright px-6 py-3 font-sans text-xs font-medium uppercase tracking-[0.16em] text-for-men-surface transition-colors duration-200 hover:bg-gold-accent hover:text-obsidian-ink"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 <span>Agendar cita</span>
@@ -175,7 +175,7 @@ export function HomePage() {
 
               <a
                 href="#servicios"
-                className="inline-flex min-h-12 items-center gap-2 font-sans text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors duration-200 hover:text-gold-accent"
+                className="link-editorial-gold inline-flex min-h-12 items-center gap-2 font-sans text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors duration-200 hover:text-gold-accent"
               >
                 <span>Explorar servicios</span>
                 <ArrowRight size={15} strokeWidth={1.5} />
@@ -183,8 +183,7 @@ export function HomePage() {
             </div>
 
             <p className="mt-8 font-sans text-[11px] text-[#BEB6AA]">
-              Visual editorial de referencia · No corresponde a un resultado
-              clínico real.
+              Visual editorial de referencia · No corresponde a un trabajo real del Studio.
             </p>
           </div>
         </div>
@@ -193,7 +192,7 @@ export function HomePage() {
       {/* Sección 2 — Tríptico Editorial de Servicios */}
       <section
         id="servicios"
-        className="scroll-mt-20 bg-travertine py-20 sm:py-24"
+        className="surface-mineral-light scroll-mt-20 bg-travertine py-20 sm:py-24"
       >
         <div className="mx-auto max-w-7xl px-6 xl:px-8">
           <div className="flex flex-col gap-4 border-b border-gold-accent/25 pb-8 md:flex-row md:items-end md:justify-between">
@@ -206,7 +205,7 @@ export function HomePage() {
               </h2>
             </div>
             <p className="max-w-md font-sans text-sm leading-relaxed text-graphite">
-              Procedimientos ejecutados bajo diagnóstico facial previo y
+              Procedimientos ejecutados a partir de una valoración personalizada previa y
               tarifas transparentes en Zipaquirá.
             </p>
           </div>
@@ -220,7 +219,7 @@ export function HomePage() {
                 <div>
                   <Link
                     to={column.to}
-                    className="block overflow-hidden bg-sand"
+                    className="media-atelier-frame block overflow-hidden bg-sand"
                     aria-label={column.title}
                   >
                     <GovernedImage
@@ -253,7 +252,7 @@ export function HomePage() {
                   {column.fromPriceCop !== null ? (
                     <span className="font-sans text-xs text-graphite">
                       Desde{" "}
-                      <strong className="font-medium text-obsidian-ink">
+                      <strong className="numeric-editorial font-medium text-obsidian-ink">
                         {formatCop(column.fromPriceCop)}
                       </strong>
                     </span>
@@ -265,7 +264,7 @@ export function HomePage() {
 
                   <Link
                     to={column.to}
-                    className="inline-flex items-center gap-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.15em] text-obsidian-ink transition-colors hover:text-gold-accessible"
+                    className="link-editorial-gold inline-flex items-center gap-1.5 pb-0.5 font-sans text-[11px] font-medium uppercase tracking-[0.15em] text-obsidian-ink transition-colors hover:text-gold-accessible"
                   >
                     <span>Ver tarifas</span>
                     <ArrowRight size={14} strokeWidth={1.6} />
@@ -282,7 +281,7 @@ export function HomePage() {
       </section>
 
       {/* Sección 3 — El Atelier · ¿Por qué elegir Studio Leidy Sáenz? */}
-      <section id="espacio" className="scroll-mt-20 bg-sand py-20 sm:py-24">
+      <section id="espacio" className="surface-mineral-light lighting-travertine-atelier scroll-mt-20 bg-sand py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 xl:px-8">
           {/* Parte Superior: Retrato Real + 4 Pilares Verificados */}
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
@@ -403,7 +402,7 @@ export function HomePage() {
                     href={visitWhatsApp.href}
                     target={visitWhatsApp.target}
                     rel={visitWhatsApp.rel}
-                    className="inline-flex min-h-12 items-center gap-2.5 bg-obsidian-ink px-6 py-3 font-sans text-xs font-medium uppercase tracking-[0.16em] text-travertine transition-colors hover:bg-for-men-surface"
+                    className="btn-atelier shadow-atelier-warm inline-flex min-h-12 items-center gap-2.5 border border-transparent bg-obsidian-ink px-6 py-3 font-sans text-xs font-medium uppercase tracking-[0.16em] text-travertine transition-colors hover:bg-for-men-surface"
                   >
                     <WhatsAppIcon className="h-4 w-4 text-gold-accent" />
                     <span>Agendar visita</span>
@@ -426,7 +425,7 @@ export function HomePage() {
       </section>
 
       {/* Sección 4 — Banda Editorial For Men */}
-      <section className="bg-for-men-surface py-20 text-travertine sm:py-24">
+      <section className="surface-mineral-dark lighting-for-men bg-for-men-surface py-20 text-travertine sm:py-24">
         <div className="mx-auto max-w-7xl px-6 xl:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-6">
@@ -439,7 +438,7 @@ export function HomePage() {
               </h2>
 
               <p className="mt-4 max-w-xl font-sans text-sm leading-relaxed text-travertine/80 sm:text-base">
-                Protocolos discretos de micropigmentación capilar por sesiones
+                Sesiones discretas de micropigmentación capilar por sesiones
                 independientes, densidad visual de barba y diseño masculino de
                 cejas pelo a pelo en Zipaquirá.
               </p>
@@ -447,7 +446,7 @@ export function HomePage() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   to="/for-men"
-                  className="inline-flex min-h-12 items-center gap-2 bg-travertine-bright px-6 py-3 font-sans text-xs font-medium uppercase tracking-[0.16em] text-for-men-surface transition-colors hover:bg-gold-accent hover:text-obsidian-ink"
+                  className="btn-atelier shadow-atelier-warm inline-flex min-h-12 items-center gap-2 border border-transparent bg-travertine-bright px-6 py-3 font-sans text-xs font-medium uppercase tracking-[0.16em] text-for-men-surface transition-colors hover:bg-gold-accent hover:text-obsidian-ink"
                 >
                   <span>Explorar For Men</span>
                   <ArrowRight size={15} strokeWidth={1.6} />
@@ -477,7 +476,7 @@ export function HomePage() {
       </section>
 
       {/* Sección 5A — Banda Delgada Boutique */}
-      <section className="bg-travertine py-16 sm:py-20">
+      <section className="surface-mineral-light bg-travertine py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6 xl:px-8">
           <div className="grid grid-cols-1 items-center gap-8 border-y border-gold-accent/25 py-10 md:grid-cols-12 md:gap-12">
             <div className="md:col-span-4 lg:col-span-3">
@@ -516,11 +515,11 @@ export function HomePage() {
       </section>
 
       {/* Sección 5B — Bloque Sobrio de Experiencias en Google */}
-      <section className="border-t border-gold-accent/25 bg-travertine-bright py-16">
+      <section className="surface-mineral-light border-t border-gold-accent/25 bg-travertine-bright py-16">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 md:flex-row md:items-center xl:px-8">
           <div>
             <p className="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-gold-accessible">
-              Opiniones Verificadas
+              Reseñas en Google
             </p>
             <h2 className="mt-2 font-display text-2xl font-light tracking-wide text-obsidian-ink sm:text-3xl">
               Experiencias en Google

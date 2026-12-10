@@ -68,6 +68,23 @@ export const GalleryItemSchema = z.object({
   status: LifecycleStatusSchema,
 });
 
+export const SocialPlatformSchema = z.enum([
+  "instagram",
+  "pinterest",
+  "tiktok",
+  "facebook",
+  "youtube",
+  "google",
+]);
+
+export const SocialLinkSchema = z.object({
+  platform: SocialPlatformSchema,
+  label: z.string().min(1),
+  handle: z.string().min(1),
+  url: z.string().url().optional(),
+  status: z.enum(["active", "planned"]),
+});
+
 export const StudioHoursItemSchema = z.object({
   days: z.string().min(1),
   hours: z.string().min(1),
@@ -89,6 +106,7 @@ export const StudioInfoSchema = z.object({
     .refine((val) => !/\b20\d{2}\b/.test(val), {
       message: "priceValidityLabel must not include unverified dates or years.",
     }),
+  socialLinks: z.array(SocialLinkSchema).default([]),
 });
 
 export const RouteItemSchema = z.object({
@@ -364,6 +382,8 @@ export type AssetOrigin = z.infer<typeof AssetOriginSchema>;
 export type GalleryMediaType = z.infer<typeof GalleryMediaTypeSchema>;
 export type GalleryStage = z.infer<typeof GalleryStageSchema>;
 export type GalleryItem = z.infer<typeof GalleryItemSchema>;
+export type SocialPlatform = z.infer<typeof SocialPlatformSchema>;
+export type SocialLink = z.infer<typeof SocialLinkSchema>;
 export type StudioInfo = z.infer<typeof StudioInfoSchema>;
 export type RouteItem = z.infer<typeof RouteItemSchema>;
 export type MediaAsset = z.infer<typeof MediaAssetSchema>;

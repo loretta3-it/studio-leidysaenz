@@ -98,7 +98,7 @@ export function GovernedImage({
         <figcaption
           className={`mt-2.5 text-xs leading-relaxed tracking-wide ${captionColor}`}
         >
-          Imagen editorial de referencia. No corresponde a un resultado clínico del Studio.
+          Imagen editorial de referencia. No corresponde a un trabajo real del Studio.
         </figcaption>
       )}
     </figure>

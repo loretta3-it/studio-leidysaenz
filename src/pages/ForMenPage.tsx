@@ -23,12 +23,12 @@ export function ForMenPage() {
   );
 
   return (
-    <div className="bg-for-men-surface text-travertine">
+    <div className="surface-mineral-dark lighting-for-men bg-for-men-surface text-travertine">
       {/* Navegación discreta de retorno */}
       <div className="mx-auto max-w-7xl px-6 pt-8 xl:px-8">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 font-sans text-xs font-medium uppercase tracking-[0.16em] text-travertine/75 transition-colors hover:text-gold-accent"
+          className="link-editorial-gold inline-flex items-center gap-2 pb-0.5 font-sans text-xs font-medium uppercase tracking-[0.16em] text-travertine/75 transition-colors hover:text-gold-accent"
         >
           <ArrowLeft size={15} strokeWidth={1.5} />
           <span>Volver al Studio principal</span>
@@ -42,7 +42,7 @@ export function ForMenPage() {
             <p className="font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-gold-accent">
               FOR MEN · {studio.brandName}
             </p>
-            <h1 className="mt-3 font-display text-4xl font-light tracking-wide text-travertine sm:text-5xl">
+            <h1 className="type-display-polish mt-3 font-display text-4xl font-light tracking-wide text-travertine sm:text-5xl">
               Micropigmentación Capilar, Barba y Cejas para Hombre en Zipaquirá
             </h1>
             <p className="mt-5 max-w-xl font-sans text-base leading-relaxed text-travertine/80">
@@ -56,7 +56,7 @@ export function ForMenPage() {
                 href={heroWhatsApp.href}
                 target={heroWhatsApp.target}
                 rel={heroWhatsApp.rel}
-                className="inline-flex min-h-12 items-center gap-2.5 bg-travertine-bright px-6 py-3 font-sans text-xs font-medium uppercase tracking-[0.16em] text-for-men-surface transition-colors hover:bg-gold-accent hover:text-obsidian-ink"
+                className="btn-atelier shadow-atelier-warm inline-flex min-h-12 items-center gap-2.5 border border-transparent bg-travertine-bright px-6 py-3 font-sans text-xs font-medium uppercase tracking-[0.16em] text-for-men-surface transition-colors hover:bg-gold-accent hover:text-obsidian-ink"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 <span>Solicitar valoración privada</span>
@@ -80,7 +80,7 @@ export function ForMenPage() {
         <div className="mx-auto max-w-5xl px-6 xl:px-8">
           <div className="mb-10">
             <p className="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-gold-accent">
-              Protocolo Capilar por Sesión
+              Micropigmentación Capilar por Sesión
             </p>
             <h2 className="mt-2 font-display text-3xl font-light tracking-wide text-travertine">
               Micropigmentación Capilar

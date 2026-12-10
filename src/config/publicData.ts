@@ -8,6 +8,7 @@ import type {
   RouteItem,
   ServiceCategory,
   ServiceItem,
+  SocialLink,
 } from "./schema";
 
 export function getPublicSiteData(): Readonly<PublicSiteData> {
@@ -67,4 +68,10 @@ export function getGalleryItems(
     return items;
   }
   return items.filter((item) => item.categoryKeys.includes(categoryKey));
+}
+
+export function getActiveSocialLinks(): readonly SocialLink[] {
+  return PUBLIC_SITE_DATA.studio.socialLinks.filter(
+    (l) => l.status === "active" && Boolean(l.url),
+  );
 }

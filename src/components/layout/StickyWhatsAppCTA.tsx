@@ -1,5 +1,7 @@
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import { buildWhatsAppLink } from "../../lib/whatsapp";
+import { WhatsAppIcon } from "../ui/WhatsAppIcon";
 
 interface ContextualPrompt {
   label: string;
@@ -49,38 +51,37 @@ function getContextualWhatsAppPrompt(pathname: string): ContextualPrompt {
   }
 }
 
-function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
-      <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
-    </svg>
-  );
-}
-
 export function StickyWhatsAppCTA() {
   const { pathname } = useLocation();
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const syncScroll = () => setIsVisible(window.scrollY > 420);
+    syncScroll();
+    window.addEventListener("scroll", syncScroll, { passive: true });
+    return () => window.removeEventListener("scroll", syncScroll);
+  }, []);
+
   const context = getContextualWhatsAppPrompt(pathname);
   const whatsappLink = buildWhatsAppLink(context.message);
 
   return (
-    <div className="fixed right-6 bottom-6 z-40 hidden md:block">
+    <div
+      aria-hidden={!isVisible}
+      className={`fixed right-6 bottom-6 z-40 hidden transition-all duration-300 md:block ${
+        isVisible
+          ? "translate-y-0 opacity-100"
+          : "pointer-events-none translate-y-3 opacity-0"
+      }`}
+    >
       <a
         href={whatsappLink.href}
         target={whatsappLink.target}
         rel={whatsappLink.rel}
+        tabIndex={isVisible ? 0 : -1}
         aria-label={`${context.label} por WhatsApp`}
         className={[
-          "inline-flex items-center gap-2.5 border px-4 py-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] shadow-md backdrop-blur-sm transition-all duration-200",
+          "btn-atelier shadow-atelier-warm inline-flex items-center gap-2.5 border px-4 py-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] backdrop-blur-sm",
           context.isDarkSurface
             ? "border-gold-accent/55 bg-for-men-surface/95 text-travertine hover:border-gold-accent hover:text-gold-accent"
             : "border-gold-accent/45 bg-obsidian-ink/95 text-travertine hover:border-gold-accent hover:bg-for-men-surface",

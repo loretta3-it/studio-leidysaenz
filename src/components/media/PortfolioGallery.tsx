@@ -47,8 +47,8 @@ function matchesStageFilter(
 export function PortfolioGallery({
   categoryKey,
   tone = "light",
-  title = "Evidencia Clínica y Resultados Reales",
-  eyebrow = "Portafolio Verificado",
+  title = "Resultados Reales del Studio",
+  eyebrow = "Portafolio del Studio",
 }: PortfolioGalleryProps) {
   const items = getGalleryItems(categoryKey);
   const [activeFilter, setActiveFilter] = useState<StageFilterKey>("all");
