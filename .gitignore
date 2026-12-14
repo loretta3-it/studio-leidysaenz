@@ -34,3 +34,10 @@ ui-debug.log*
 coverage
 playwright-report
 test-results
+
+# Environment & Firebase Admin Secrets (NEVER COMMIT)
+.env
+.env.local
+.env.*.local
+*firebase-adminsdk*.json
+serviceAccountKey*.json

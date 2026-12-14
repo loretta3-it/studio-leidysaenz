@@ -1,0 +1,64 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isTenantAdmin(tenantId) {
+      return request.auth != null
+        && request.auth.token.tenantId == tenantId
+        && request.auth.token.role == 'tenant_admin'
+        && exists(/databases/$(database)/documents/tenants/$(tenantId)/members/$(request.auth.uid))
+        && get(/databases/$(database)/documents/tenants/$(tenantId)/members/$(request.auth.uid)).data.isActive == true;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /tenants/{tenantId} {
+      allow read, update: if isTenantAdmin(tenantId);
+      allow create, delete: if false;
+
+      // Single-read sanitized public projection
+      match /public_projection/live {
+        allow read: if true;
+        allow write: if isTenantAdmin(tenantId);
+      }
+
+      // Membership / RBAC (Admin SDK provisioned only — zero client self-escalation)
+      match /members/{uid} {
+        allow read: if request.auth != null && (request.auth.uid == uid || isTenantAdmin(tenantId));
+        allow write: if false;
+      }
+
+      // Immutable Audit Logs
+      match /audit_logs/{logId} {
+        allow read: if isTenantAdmin(tenantId);
+        allow create: if isTenantAdmin(tenantId)
+          && request.resource.data.actorUid == request.auth.uid;
+        allow update, delete: if false;
+      }
+
+      // Real Portfolio Gallery (hard consent gate enforced server-side)
+      match /gallery_items/{itemId} {
+        allow read: if isTenantAdmin(tenantId);
+        allow create, update: if isTenantAdmin(tenantId)
+          && (request.resource.data.status != 'published'
+              || request.resource.data.consentVerified == true);
+        allow delete: if isTenantAdmin(tenantId);
+      }
+
+      // Managed CMS collections
+      match /{collection}/{docId} {
+        allow read, write: if isTenantAdmin(tenantId)
+          && collection in [
+            'service_categories',
+            'services',
+            'boutique_products',
+            'pages',
+            'seo_routes',
+            'media',
+            'publish_history'
+          ];
+      }
+    }
+  }
+}

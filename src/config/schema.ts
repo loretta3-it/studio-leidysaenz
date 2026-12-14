@@ -32,12 +32,16 @@ export const ServiceCategorySchema = z.enum([
 export const CategoryKeySchema = ServiceCategorySchema;
 
 export const LifecycleStatusSchema = z.enum(["published", "draft"]);
+
 export const PricingModelSchema = z.enum(["fixed", "consult"]);
+
 export const DisplayGroupSchema = z.enum(["official_priced", "consult_only"]);
+
 export const BoutiqueCommercialStatusSchema = z.enum([
   "proposed_research",
   "confirmed_by_client",
 ]);
+
 export const AssetOriginSchema = z.enum([
   "brand_official",
   "studio_real",
@@ -91,15 +95,15 @@ export const StudioHoursItemSchema = z.object({
 });
 
 export const StudioInfoSchema = z.object({
-  brandName: z.literal("Studio Leidy Sáenz"),
-  slogan: z.literal("Belleza que resalta tu esencia"),
-  domain: z.literal("https://studioleidysaenz.com"),
+  brandName: z.string().min(2).max(80),
+  slogan: z.string().min(2).max(160),
+  domain: z.string().url(),
   currency: z.literal("COP"),
-  address: z.literal("Calle 3 #15-69, Zipaquirá, Cundinamarca, Colombia"),
+  address: z.string().min(5).max(200),
   hours: z.array(StudioHoursItemSchema).min(1),
-  whatsappE164: z.literal(ALLOWED_WHATSAPP_E164),
-  instagramHandle: z.literal("@studio.leidysaenz"),
-  instagramUrl: z.literal("https://www.instagram.com/studio.leidysaenz/"),
+  whatsappE164: z.string().regex(/^\+57\d{10}$/),
+  instagramHandle: z.string().min(2).max(60),
+  instagramUrl: z.string().url(),
   priceValidityLabel: z
     .string()
     .min(5)
@@ -118,7 +122,7 @@ export const RouteItemSchema = z.object({
 export const MediaAssetSchema = z
   .object({
     id: z.string().min(1),
-    src: z.string().startsWith("/"),
+    src: z.string().refine((val) => val.startsWith("/") || val.startsWith("https://"), { message: "Media src must be a relative path (/...) or HTTPS URL." }),
     alt: z.string().min(1),
     assetOrigin: AssetOriginSchema,
     representsRealStudio: z.boolean(),
@@ -200,18 +204,6 @@ export const ServiceItemSchema = z
           message: `Consult service "${svc.id}" requires displayGroup "consult_only".`,
         });
       }
-    }
-
-    // Governance lock: Microlips price discrepancy (COP $300k vs $350k) must never publish a fixed price without sign-off
-    if (
-      svc.id === "pmu-microlips" &&
-      (svc.pricingModel !== "consult" || svc.priceCop !== null)
-    ) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ["priceCop"],
-        message: `"pmu-microlips" must remain pricingModel: "consult" and priceCop: null until price discrepancy is resolved.`,
-      });
     }
 
     if (svc.status === "draft" && svc.isActive) {
