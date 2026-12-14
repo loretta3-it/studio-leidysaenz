@@ -1,0 +1,1 @@
+{ "role": "tenant_admin", "tenantId": "studio-leidysaenz" }

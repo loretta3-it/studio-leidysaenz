@@ -12,7 +12,7 @@ export const PUBLIC_SITE_DATA: PublicSiteData = {
     "hours": [
       {
         "days": "Lunes a Viernes",
-        "hours": "10:00 am – 7:00 pm"
+        "hours": "9:00 am – 7:00 pm"
       },
       {
         "days": "Sábados",

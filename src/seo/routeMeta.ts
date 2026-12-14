@@ -81,7 +81,7 @@ function buildBeautySalonJsonLd(): Record<string, unknown> {
       {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "10:00",
+        opens: "9:00",
         closes: "19:00",
       },
       {
